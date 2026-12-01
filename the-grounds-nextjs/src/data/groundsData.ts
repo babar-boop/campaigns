@@ -1,0 +1,337 @@
+export const WEBHOOK_TOKEN =
+  "rf_webhook_hOk5M02RLb0GuYePJV_VNQR7mdXu0vbg_DWi7WlfuJ1XTsFQ68bTBt8ySEuRTXsf";
+export const WEBHOOK_URL = "/api/crm?token=" + WEBHOOK_TOKEN;
+export const N8N_WEBHOOK_URL =
+  "https://n8n.srv1625508.hstgr.cloud/webhook/979a4b97-a515-4ee0-96e3-5d0ddb475e99";
+export const N8N_AUTH_TOKEN = "fsa_n8n_secret_token_2026_x99a";
+
+export const SOLD_OUT_COMMUNITIES = [
+  {
+    name: "Athlon",
+    image: "/images/the-grounds/gallery-athlon-jog.jpg",
+    tag: "SOLD OUT",
+    specs: [
+      ["Launched", "May 2024"],
+      ["Homes sold", "1,000+"],
+      ["Sales", "AED 4.1B"],
+      ["Sold in", "48 hours"],
+    ],
+  },
+  {
+    name: "Haven",
+    image: "/images/the-grounds/home-townhouse.jpg",
+    tag: "SOLD OUT",
+    specs: [
+      ["Launched", "2023"],
+      ["Homes sold", "786"],
+      ["Sales", "AED 3.1B"],
+      ["Sold in", "Launch day"],
+    ],
+  },
+  {
+    name: "The Wilds",
+    image: "/images/the-grounds/gallery-wilds-lagoon.jpg",
+    tag: "SOLD OUT",
+    specs: [
+      ["Launched", "2025"],
+      ["Villas sold", "734"],
+      ["Sales", "AED 5B"],
+      ["Phase 1", "Sold out"],
+    ],
+  },
+];
+
+export const RESALE_KPIS = [
+  {
+    num: "AED 4.3M",
+    desc: "Average Athlon villa resale price over the last 12 months, against launch prices from AED 3.9M",
+  },
+  {
+    num: "1,067",
+    desc: "Athlon villa resales registered with DLD in 12 months: an active, liquid market",
+  },
+  {
+    num: "81%",
+    desc: "of Athlon launch buyers were UAE expats or overseas nationals",
+  },
+  {
+    num: "82%",
+    desc: "were buying an Aldar home for the first time",
+  },
+];
+
+export const PROJECT_SPECS: Array<{
+  key: string;
+  val: string;
+  status: "CONFIRMED" | "EXPECTED" | "AT LAUNCH";
+}> = [
+  { key: "PROJECT NAME", val: "The Grounds by Aldar", status: "CONFIRMED" },
+  {
+    key: "DEVELOPER",
+    val: "Aldar Properties with Dubai Holding. Aldar’s 4th and biggest Dubai community",
+    status: "CONFIRMED",
+  },
+  {
+    key: "CONCEPT",
+    val: "A wellness and outdoor-living community, with homes, shops, workspaces and green open spaces",
+    status: "CONFIRMED",
+  },
+  {
+    key: "LOCATION",
+    val: "Next to Dubai Silicon Oasis (DSO), on Dubai’s eastern growth corridor",
+    status: "CONFIRMED",
+  },
+  {
+    key: "METRO",
+    val: "Near the planned Dubai Metro Blue Line. Dubai Silicon Oasis station expected 2029",
+    status: "EXPECTED",
+  },
+  {
+    key: "LAND AREA",
+    val: "About 4 million sq m, Aldar’s largest Dubai plot",
+    status: "CONFIRMED",
+  },
+  {
+    key: "THIS RELEASE",
+    val: "3 BR middle & 4 BR corner townhouses · 3 BR & 4 BR independent villas · 4 BR semi-detached villas",
+    status: "CONFIRMED",
+  },
+  {
+    key: "STARTING PRICE",
+    val: "From AED 2.8M for 3 BR townhouses. Prices may rise at launch",
+    status: "EXPECTED",
+  },
+  { key: "PHASE 1", val: "About 1,800 homes", status: "EXPECTED" },
+  {
+    key: "CERTIFICATION",
+    val: "LEED-certified community planning",
+    status: "EXPECTED",
+  },
+  {
+    key: "LAUNCH",
+    val: "Expected early December 2026, Phase 1 first",
+    status: "EXPECTED",
+  },
+  {
+    key: "PAYMENT PLAN",
+    val: "Expected plan shared with the priority list. Confirmed at launch",
+    status: "EXPECTED",
+  },
+  { key: "HANDOVER", val: "Announced on launch day", status: "AT LAUNCH" },
+];
+
+export const HOME_TYPES = [
+  {
+    image: "/images/the-grounds/home-townhouse.jpg",
+    refBadge: "Haven by Aldar",
+    eyebrow: "TOWNHOUSES",
+    title: "3 BR middle · 4 BR corner",
+    desc: "Family townhouses on landscaped streets, with private gardens and covered parking.",
+    priceLabel: "STARTING FROM",
+    price: "AED 2.8M",
+    priceNote: "Pre-launch guidance",
+    modalProject: "Townhouses (3 BR Middle / 4 BR Corner) — Floor Plans",
+  },
+  {
+    image: "/images/the-grounds/home-independent-villa.jpg",
+    refBadge: "Haven by Aldar",
+    eyebrow: "INDEPENDENT VILLAS",
+    title: "3 & 4 bedroom",
+    desc: "Detached villas on their own plots, with double-height living rooms opening to the garden.",
+    priceLabel: "PRICE",
+    price: "At launch",
+    priceNote: "Register to get it first",
+    modalProject: "Independent Villas (3 & 4 BR) — Floor Plans",
+  },
+  {
+    image: "/images/the-grounds/home-semi-detached.jpg",
+    refBadge: "Haven by Aldar",
+    eyebrow: "SEMI-DETACHED VILLAS",
+    title: "4 bedroom",
+    desc: "Twin villas that share one wall, with villa-size rooms and a private garden.",
+    priceLabel: "PRICE",
+    price: "At launch",
+    priceNote: "Register to get it first",
+    modalProject: "Semi-Detached Villas (4 BR) — Floor Plans",
+  },
+];
+
+export const FLOOR_PLAN_CARDS = [
+  {
+    id: "3br-middle",
+    pill: "3 BR MIDDLE TOWNHOUSE",
+    sub: "Townhouse · middle of the row",
+    communities: ["Haven", "Athlon"],
+    image: "/images/the-grounds/fp-3br-middle.jpg",
+    beds: "3",
+    specs: {
+      Haven: ["2,281 sq ft", "1,808 sq ft"],
+      Athlon: ["2,277 sq ft", "1,810 sq ft"],
+    } as Record<string, [string, string]>,
+    desc: "Private garden at the back, parking at the front. The lowest-priced way into an Aldar community.",
+    cta: "GET THE 3 BR MIDDLE PLAN →",
+    modalProject: "3 BR Middle Townhouse Plan",
+  },
+  {
+    id: "4br-corner",
+    pill: "4 BR CORNER TOWNHOUSE",
+    sub: "Townhouse · end of the row",
+    communities: ["Haven", "Athlon"],
+    image: "/images/the-grounds/fp-4br-corner.jpg",
+    beds: "4",
+    specs: {
+      Haven: ["3,105 sq ft", "2,809 sq ft"],
+      Athlon: ["3,105 sq ft", "2,812 sq ft"],
+    } as Record<string, [string, string]>,
+    desc: "Corner plot with a side garden, more light and space, and a fourth bedroom.",
+    cta: "GET THE 4 BR CORNER PLAN →",
+    modalProject: "4 BR Corner Townhouse Plan",
+  },
+  {
+    id: "3br-villa",
+    pill: "3 BR INDEPENDENT VILLA",
+    sub: "Villa · detached, on its own plot",
+    communities: ["Haven", "Athlon", "The Wilds"],
+    image: "/images/the-grounds/fp-3br-villa.jpg",
+    beds: "3",
+    specs: {
+      Haven: ["2,959 sq ft", "3,584 sq ft"],
+      Athlon: ["2,964 sq ft", "3,590 sq ft"],
+      "The Wilds": ["2,972 sq ft", "3,610 sq ft"],
+    } as Record<string, [string, string]>,
+    desc: "A detached villa with garden on three sides and parking for two cars.",
+    cta: "GET THE 3 BR VILLA PLAN →",
+    modalProject: "3 BR Independent Villa Plan",
+  },
+  {
+    id: "4br-villa",
+    pill: "4 BR INDEPENDENT VILLA",
+    sub: "Villa · detached, on its own plot",
+    communities: ["Haven", "Athlon", "The Wilds"],
+    image: "/images/the-grounds/fp-4br-villa.jpg",
+    beds: "4",
+    specs: {
+      Haven: ["3,341 sq ft", "4,155 sq ft"],
+      Athlon: ["3,360 sq ft", "4,180 sq ft"],
+      "The Wilds": ["3,380 sq ft", "4,210 sq ft"],
+    } as Record<string, [string, string]>,
+    desc: "The largest home in this launch: four bedrooms, a bigger plot and garden on three sides.",
+    cta: "GET THE 4 BR VILLA PLAN →",
+    modalProject: "4 BR Independent Villa Plan",
+  },
+];
+
+export const INSIDE_HOME_TABS: Record<
+  string,
+  {
+    title: string;
+    sub: string;
+    beds: string;
+    area: string;
+    sqft: string;
+    down: string;
+    plan: string;
+    note: string;
+  }
+> = {
+  Haven: {
+    title: "5 BR villa",
+    sub: "Haven by Aldar · Serenity cluster",
+    beds: "5",
+    area: "413 m²",
+    sqft: "4,445 sq ft",
+    down: "5%",
+    plan: "60/40",
+    note: "Serenity has 153 homes: 116 standard villas and 37 premium villas, from 3 to 5 bedrooms.",
+  },
+  Athlon: {
+    title: "4 BR villa",
+    sub: "Athlon by Aldar · Active Living cluster",
+    beds: "4",
+    area: "312 m²",
+    sqft: "3,360 sq ft",
+    down: "5%",
+    plan: "60/40",
+    note: "Athlon launched in May 2024 with 1,000+ homes sold in 48 hours around central cycling and running loops.",
+  },
+  "The Wilds": {
+    title: "4 BR nature villa",
+    sub: "The Wilds by Aldar · Woodland cluster",
+    beds: "4",
+    area: "348 m²",
+    sqft: "3,745 sq ft",
+    down: "10%",
+    plan: "65/35",
+    note: "The Wilds launched in 2025 with 734 villas sold out in Phase 1 along shaded nature trails.",
+  },
+};
+
+export const DRIVE_TIMES = [
+  { place: "Dubai Silicon Oasis", sub: "Offices, schools, Silicon Central mall", time: "5" },
+  { place: "Dubai Academic City", sub: "Universities and campuses", time: "5" },
+  { place: "Nad Al Sheba", sub: "Across the road", time: "5" },
+  { place: "Meydan & MBR City", sub: "Racecourse, Meydan One", time: "12" },
+  { place: "Global Village", sub: "Seasonal entertainment", time: "15" },
+  { place: "Dubai Festival City", sub: "Mall and waterfront", time: "15" },
+  { place: "Downtown Dubai", sub: "Burj Khalifa, Dubai Mall", time: "20" },
+  { place: "DXB Airport", sub: "Dubai International", time: "20" },
+];
+
+export const FAQS = [
+  {
+    q: "Is this an official Aldar project?",
+    a: "Yes. The Grounds is by Aldar Properties with Dubai Holding, on a 4 million sq m plot next to Dubai Silicon Oasis. FS Real Estate Advisory is a Dubai brokerage that works with Aldar; this page is not Aldar’s own website.",
+  },
+  {
+    q: "What is the project called?",
+    a: "The community is named The Grounds by Aldar, developed in joint venture with Dubai Holding.",
+  },
+  {
+    q: "When does it launch?",
+    a: "Phase 1 is expected to launch in early December 2026. Priority-list registrants receive the official date, brochure and plot map first.",
+  },
+  {
+    q: "What homes are in this launch?",
+    a: "Five low-rise residential types are confirmed: 3 BR middle townhouses, 4 BR corner townhouses, 3 BR independent villas, 4 BR semi-detached villas, and 4 BR independent villas.",
+  },
+  {
+    q: "What is the starting price?",
+    a: "Pre-launch guidance starts from AED 2.8 million for 3-bedroom townhouses. Official pricing for all unit types is released by Aldar on launch day.",
+  },
+  {
+    q: "Where exactly is it?",
+    a: "Next to Dubai Silicon Oasis (DSO) on Dubai’s eastern growth corridor, with direct access to Al Ain Road (E66) and Emirates Road (E311), near the planned Dubai Metro Blue Line DSO station (expected 2029).",
+  },
+  {
+    q: "What will the payment plan be?",
+    a: "Aldar’s recent Dubai communities used construction-linked payment plans (such as 60/40 and 65/35). We share the expected payment plan with priority list members ahead of launch.",
+  },
+  {
+    q: "Can expats and overseas buyers buy?",
+    a: "Yes. The Grounds is a freehold community open to UAE residents and international buyers of all nationalities.",
+  },
+  {
+    q: "Does it qualify for the Golden Visa?",
+    a: "Yes. Properties valued at AED 2 million or above can qualify buyers for the 10-year UAE Golden Visa, subject to UAE immigration rules.",
+  },
+  {
+    q: "How much did Aldar’s last townhouses and villas cost?",
+    a: "At Athlon (May 2024), 3 BR townhouses launched from AED 2.8M, 4 BR townhouses from AED 3.6M, 3 BR villas from AED 3.9M, and 4 BR villas from AED 4.6M.",
+  },
+  {
+    q: "Have Aldar’s Dubai homes held their value?",
+    a: "Yes. Athlon has recorded over 1,000 DLD resale transactions in 12 months with an average villa resale price of AED 4.3M against launch prices from AED 3.9M.",
+  },
+  {
+    q: "Is the payment plan different for villas?",
+    a: "In prior Aldar launches, standard townhouses and villas followed a 60/40 or 65/35 structure while larger premium villas ran 70/30. Aldar confirms exact terms on launch day.",
+  },
+  {
+    q: "Can you alert me to Aldar launch events and offers?",
+    a: "Yes. Joining the priority list subscribes you to direct WhatsApp updates for The Grounds launch date, EOI window, brochure and price list.",
+  },
+  {
+    q: "Does registering cost anything?",
+    a: "No. Registering on the priority list is completely free and carries no obligation.",
+  },
+];

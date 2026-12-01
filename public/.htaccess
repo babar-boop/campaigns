@@ -1,0 +1,34 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect old questionnaire slugs to root domain /
+  RewriteRule ^questionaire/?$ / [R=301,L]
+  RewriteRule ^questionnaire/?$ / [R=301,L]
+
+  # Pass Authorization Header to PHP on Apache
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Redirect old /oasis slug to /the-oasis-emaar
+  RewriteRule ^oasis/?$ /the-oasis-emaar [R=301,L]
+  RewriteRule ^oasis\.html$ /the-oasis-emaar [R=301,L]
+
+  # Webhook Proxy
+  RewriteRule ^api/crm$ api/crm.php [QSA,L]
+
+  # Clean URLs / Slugs mapping
+  RewriteRule ^the-oasis-emaar/?$ the-oasis-emaar/index.html [L]
+  RewriteRule ^thank-you/?$ thank-you/index.html [L]
+  RewriteRule ^binghatti/?$ binghatti/index.html [L]
+  RewriteRule ^binghatti-sky-terraces/?$ binghatti-sky-terraces/index.html [L]
+  RewriteRule ^emaar-dubai/?$ emaar-dubai/index.html [L]
+  RewriteRule ^emaar-latest-launches/?$ emaar-latest-launches/index.html [L]
+  RewriteRule ^privacy-policy/?$ privacy-policy/index.html [L]
+  RewriteRule ^terms-conditions/?$ terms-conditions/index.html [L]
+  RewriteRule ^quiz/?$ quiz/index.html [L]
+
+  # Serve existing files & directories as-is
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+</IfModule>

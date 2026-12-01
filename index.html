@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="facebook-domain-verification" content="8nwrfo6ybkcizlhxjqc8loheem390f" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NFKLGFNK');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4351367071769310');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Dubai Property Finder | FS Real Estate Advisory</title>
+  <meta name="description"
+    content="Find your ideal property in Dubai matched to your criteria in 30 seconds. Developer-direct prices with zero commission." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- intl-tel-input CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+            poppins: ['Poppins', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold: #BFA16A;
+      --gold-dark: #A3854C;
+      --charcoal: #23201D;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* intl-tel-input height & font sizing fix */
+    .iti { width: 100%; display: block; }
+    .iti__country-list { z-index: 100 !important; color: #23201D; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 1px solid #E6E1D6; font-family: 'Inter', sans-serif; font-size: 13px; }
+    .iti--separate-dial-code .iti__selected-dial-code { font-weight: 600; color: #23201D; font-size: 13px; margin-left: 4px; }
+    .iti__selected-flag { border-radius: 12px 0 0 12px; padding: 0 10px; background: #F8F6F0; border-right: 1px solid #E6E1D6; }
+    .iti__input { width: 100% !important; height: 48px !important; padding-top: 10px !important; padding-bottom: 10px !important; border-radius: 12px !important; border: 1px solid #D1D5DB !important; font-size: 14px !important; }
+    .iti__input:focus { border-color: #BFA16A !important; outline: none !important; box-shadow: 0 0 0 2px rgba(191,161,106,0.2) !important; }
+
+    h1, h2, h3, .font-serif-custom {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Background with Dubai image */
+    .dubai-bg {
+      position: relative;
+      background-color: #F8F6F0;
+    }
+
+    .dubai-bg::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.75;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.25) 25%, rgba(255,255,255,0) 50%),
+        linear-gradient(to top,
+          #BFA16A 0%,
+          rgba(191,161,106,0.79) 20%,
+          rgba(191,161,106,0.45) 40%,
+          rgba(191,161,106,0.21) 60%,
+          rgba(191,161,106,0.06) 80%,
+          rgba(191,161,106,0) 100%
+        ),
+        url('/background.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* Quiz gold header */
+    .quiz-header-banner {
+      background: linear-gradient(90deg, #BFA16A 0%, #B2945D 50%, #A3854C 100%);
+    }
+
+    /* Option pills */
+    .option-pill {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1.5px solid #E6E1D6;
+      background-color: #FFFFFF;
+      color: #4A463F;
+    }
+
+    .option-pill:hover {
+      border-color: #BFA16A;
+      box-shadow: 0 4px 14px rgba(191,161,106,0.18);
+      transform: translateY(-1px);
+    }
+
+    .option-pill.selected {
+      background-color: #BFA16A !important;
+      border-color: #BFA16A !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 18px rgba(191,161,106,0.35);
+    }
+
+    .option-pill.selected svg {
+      stroke: #FFFFFF !important;
+    }
+
+    /* Fade in animation */
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeInSlide 0.35s ease-out forwards;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-spin { animation: spin 1s linear infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+
+    ::selection { background: #BFA16A; color: #fff; }
+  </style>
+</head>
+
+<body class="dubai-bg min-h-screen flex flex-col justify-between antialiased overflow-y-auto" style="color:#2D2A26;">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFKLGFNK"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <!-- Meta Pixel (noscript) -->
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=4351367071769310&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel (noscript) -->
+
+  <!-- HEADER -->
+  <header class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between z-20 shrink-0 relative">
+    <a href="/" class="flex items-center">
+      <img src="/logo.png" alt="FS Real Estate Advisory Logo" style="height:2.25rem;width:auto;object-fit:contain;" />
+    </a>
+    <button id="contactBtn"
+      class="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-gray-800 bg-white hover:bg-gray-50 border border-gray-300 rounded-md shadow-sm transition-all cursor-pointer"
+      style="font-family:'Poppins',sans-serif;">
+      <div class="w-5 h-5 rounded-full border border-gray-800 flex items-center justify-center">
+        <svg width="10" height="10" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+        </svg>
+      </div>
+      <span class="tracking-wide uppercase">Contact</span>
+    </button>
+  </header>
+
+  <!-- MAIN -->
+  <main class="w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-10 flex flex-col items-center flex-1 justify-center relative z-10">
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border mb-2 sm:mb-3 text-[11px] sm:text-xs font-semibold uppercase tracking-wide"
+      style="border-color:rgba(154,123,57,0.5);background:rgba(197,160,89,0.3);backdrop-filter:blur(8px);color:#2D2A26;">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+          d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+      </svg>
+      <span>Property In Dubai</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="font-serif-custom text-xl sm:text-4xl md:text-5xl font-bold text-center leading-tight mb-4 sm:mb-6 tracking-tight"
+      style="color:#23201D;max-width:48rem;">
+      Property in Dubai matched to<br class="hidden sm:inline" /> you in 30 seconds
+    </h1>
+
+    <!-- QUIZ CARD -->
+    <div class="w-full bg-white overflow-hidden" style="border-radius:1.25rem;box-shadow:0 25px 50px -12px rgba(120,80,20,0.15);border:1px solid rgba(251,191,36,0.2);">
+
+      <!-- Gold Banner -->
+      <div class="quiz-header-banner px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white" style="font-family:'Inter',sans-serif;">Dubai Property Finder</h2>
+          <p class="text-[11px] sm:text-xs font-medium mt-0.5" style="color:rgba(255,241,198,0.9);">Free shortlist + current price list</p>
+        </div>
+        <div class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider border border-white/40"
+          style="background:rgba(255,255,255,0.1);color:#fff;white-space:nowrap;">
+          TAKES ~30S
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5" style="background:rgba(191,161,106,0.2);">
+        <div id="progressBar" style="background:#BFA16A;height:100%;width:16.66%;transition:width 0.3s ease-out;"></div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="p-3.5 sm:p-7">
+
+        <!-- Back Button -->
+        <button id="backBtn"
+          class="hidden items-center gap-1.5 text-xs font-bold mb-3 transition-colors cursor-pointer uppercase tracking-wide"
+          style="color:#BFA16A;background:none;border:none;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span>Previous Question</span>
+        </button>
+
+        <!-- Views -->
+        <div id="questionContainer" class="animate-fade-in"></div>
+        <div id="leadContainer" class="hidden animate-fade-in"></div>
+        <div id="thankyouContainer" class="hidden animate-fade-in" style="text-align:center;padding:1rem 0;"></div>
+
+        <!-- Hint -->
+        <div id="quizFooterHint" class="mt-8 text-center text-xs font-medium" style="color:#9CA3AF;">
+          Tap an option to continue
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full max-w-5xl mx-auto px-4 py-5 text-center shrink-0 relative z-10">
+    <p class="text-xs leading-relaxed" style="color:rgba(255,255,255,0.9);max-width:56rem;margin:0 auto;text-shadow:0 1px 2px rgba(0,0,0,0.15);">
+      Prices, availability and payment plans are indicative, set by developers and subject to change without notice.
+      This page is marketing information, not financial, legal, tax or investment advice; property values and rental
+      income can fall as well as rise. Golden Visa eligibility is determined by the relevant UAE authorities.
+      Purchase-related fees apply. © FS Advisory
+    </p>
+  </footer>
+
+  <!-- CONTACT MODAL -->
+  <div id="contactModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    style="background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);">
+    <div class="bg-white p-6 sm:p-8 max-w-md w-full shadow-2xl relative animate-fade-in"
+      style="border-radius:1.5rem;border:1px solid rgba(251,191,36,0.2);">
+      <button id="closeModal" class="absolute top-4 right-4 cursor-pointer" style="background:none;border:none;color:#9CA3AF;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background:#fffbeb;color:#BD9B57;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+      </div>
+      <h3 class="font-serif-custom text-2xl font-bold mb-1" style="color:#23201D;">Speak with a Dubai Property Expert</h3>
+      <p class="text-xs mb-6" style="color:#6B7280;">Our advisory team provides developer-direct pricing, floor plans, and VIP availability.</p>
+      <div class="flex flex-col gap-3">
+        <a href="tel:+971524474422"
+          class="flex items-center gap-3 p-3.5 font-semibold text-sm transition-all"
+          style="background:#fffbeb;border:1px solid rgba(217,179,95,0.4);border-radius:1rem;color:#23201D;text-decoration:none;">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background:#BFA16A;color:#fff;">📞</span>
+          <span>Call Advisory Desk (+971 52 447 4422)</span>
+        </a>
+        <a href="https://wa.me/971524474422?text=Hi%2C%20I%20just%20submitted%20my%20property%20enquiry%20and%20would%20like%20to%20speak%20with%20a%20property%20advisor%20about%20suitable%20options."
+          target="_blank"
+          class="flex items-center gap-3 p-3.5 font-semibold text-sm transition-all"
+          style="background:#f0fdf4;border:1px solid #a7f3d0;border-radius:1rem;color:#064e3b;text-decoration:none;">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background:#16a34a;color:#fff;">💬</span>
+          <span>Instant WhatsApp Advisory (+971 52 447 4422)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

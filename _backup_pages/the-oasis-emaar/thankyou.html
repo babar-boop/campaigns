@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta name="facebook-domain-verification" content="8nwrfo6ybkcizlhxjqc8loheem390f" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4351367071769310');
+  fbq('track', 'PageView');
+  fbq('track', 'Lead');
+  </script>
+  <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You - The Oasis by Emaar</title>
+    <link rel="stylesheet" href="/style.css">
+    <script>
+      // Redirect to home if accessed directly without submitting the form
+      if (!sessionStorage.getItem('registered')) {
+        window.location.href = '/';
+      } else {
+        // Optional: clear it so they can't refresh endlessly or come back later without submitting again
+        // sessionStorage.removeItem('registered');
+      }
+    </script>
+  </head>
+  <body style="background-color: #0E1C1A; color: #F6F2E8; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; flex-direction: column;">
+  <!-- Meta Pixel (noscript) -->
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=4351367071769310&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel (noscript) -->
+    <div style="max-width: 600px; padding: 40px;">
+      <h1 style="font-family: 'Fraunces', serif; font-size: 3.5rem; margin-bottom: 20px; color: #DEC796;">Thank You!</h1>
+      <p style="font-family: 'Inter', sans-serif; font-size: 1.2rem; line-height: 1.6; margin-bottom: 40px; color: #F6F2E8;">
+        Your registration has been received successfully. One of our Oasis property specialists will be in touch with you shortly.
+      </p>
+      <a href="/" style="display: inline-block; padding: 15px 35px; background: linear-gradient(135deg, #DEC796 0%, #C4A771 100%); color: #0E1C1A; text-decoration: none; font-weight: 600; border-radius: 4px; font-family: 'Inter', sans-serif; letter-spacing: 0.5px; transition: opacity 0.3s ease;">Return to Home</a>
+    </div>
+  </body>
+</html>

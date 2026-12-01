@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="facebook-domain-verification" content="8nwrfo6ybkcizlhxjqc8loheem390f" />
+
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-NFKLGFNK');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4351367071769310');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
+  <title>Find Your Dubai Property | FS Advisory Shortlist</title>
+  <meta name="description"
+    content="Tell us what you're looking for, and we'll come back with a curated shortlist of Dubai properties that fit. PLUS: Reserve with us and get a free 5-star viewing trip." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- intl-tel-input CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#081325',
+            brandDeep: '#050c18',
+            brandNavy: '#0f2038',
+            brandOrange: '#f05a28',
+            brandOrangeHover: '#ff6938',
+            gold: '#BFA16A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --color-brand-dark: #081325;
+      --color-brand-orange: #f05a28;
+      --color-brand-orange-hover: #ff6a38;
+      --color-gold: #BFA16A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      max-height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      background-color: #081325;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Option Cards - Compact & Crisp */
+    .quiz-option-card {
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .quiz-option-card:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option-card.selected {
+      border-color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 0 0 1px #ffffff, 0 6px 18px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    .quiz-option-card.selected .check-icon {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+    }
+
+    .check-icon {
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    /* OK Button */
+    .btn-ok {
+      background: #f05a28;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 12px rgba(240, 90, 40, 0.35);
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      background: #ff6a38;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(240, 90, 40, 0.5);
+    }
+
+    .btn-ok:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-ok:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Floating navigation circles */
+    .floating-nav-btn {
+      background: #f05a28;
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(240, 90, 40, 0.35);
+    }
+
+    .floating-nav-btn:hover:not(:disabled) {
+      background: #ff6a38;
+      transform: scale(1.06);
+      box-shadow: 0 8px 24px rgba(240, 90, 40, 0.5);
+    }
+
+    .floating-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      background: #1f2a3a;
+      box-shadow: none;
+    }
+
+    /* Full Page Smooth Slide Up & Down Animations */
+    .slide-up-enter {
+      animation: slideUpEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-up-exit {
+      animation: slideUpExit 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .slide-down-enter {
+      animation: slideDownEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-down-exit {
+      animation: slideDownExit 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes slideUpEnter {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUpExit {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-36px);
+      }
+    }
+
+    @keyframes slideDownEnter {
+      from {
+        opacity: 0;
+        transform: translateY(-36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDownExit {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+    }
+
+    /* Currency Tabs */
+    .currency-pill {
+      transition: all 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .currency-pill.active {
+      border-color: #f05a28;
+      background: rgba(240, 90, 40, 0.25);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Mobile Top Hero Visual: Strictly Hidden on Desktop / Laptops */
+    @media (min-width: 1024px) {
+      #mobileHeroWrapper {
+        display: none !important;
+      }
+    }
+
+    /* intl-tel-input compact styling */
+    .iti {
+      width: 100%;
+      display: block;
+    }
+
+    .iti__country-list {
+      z-index: 100 !important;
+      color: #111827;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      max-height: 180px !important;
+    }
+
+    .iti__selected-dial-code {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 13px;
+      margin-left: 3px;
+    }
+
+    .iti__selected-flag {
+      border-radius: 8px 0 0 8px;
+      padding: 0 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Form Inputs - High Contrast, Solid Dark & Autofill Fix */
+    #leadForm input[type="text"],
+    #leadForm input[type="email"] {
+      width: 100% !important;
+      height: 42px !important;
+      background-color: #0d1a2d !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+      border-radius: 8px !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      caret-color: #f05a28 !important;
+      font-size: 13.5px !important;
+      padding: 0 12px !important;
+      transition: all 0.18s ease !important;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      box-sizing: border-box !important;
+    }
+
+    #leadForm input[type="text"]::placeholder,
+    #leadForm input[type="email"]::placeholder,
+    #leadForm input[type="tel"]::placeholder,
+    .iti input[type="tel"]::placeholder {
+      color: rgba(255, 255, 255, 0.4) !important;
+      -webkit-text-fill-color: rgba(255, 255, 255, 0.4) !important;
+      opacity: 1 !important;
+    }
+
+    #leadForm input[type="text"]:focus,
+    #leadForm input[type="email"]:focus {
+      border-color: #f05a28 !important;
+      background-color: #12243e !important;
+      outline: none !important;
+      box-shadow: 0 0 0 2px rgba(240, 90, 40, 0.3) !important;
+    }
+
+    .iti input[type="tel"] {
+      width: 100% !important;
+      height: 42px !important;
+      background: #0d1a2d !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+      border-radius: 8px !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      caret-color: #f05a28 !important;
+      font-size: 13.5px !important;
+      padding-left: 82px !important;
+      transition: all 0.18s ease;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      box-sizing: border-box !important;
+    }
+
+    .iti input[type="tel"]:focus {
+      border-color: #f05a28 !important;
+      outline: none !important;
+      box-shadow: 0 0 0 2px rgba(240, 90, 40, 0.3) !important;
+      background: #12243e !important;
+    }
+
+    /* Prevent browser autofill from turning inputs white with invisible text */
+    #leadForm input:-webkit-autofill,
+    #leadForm input:-webkit-autofill:hover,
+    #leadForm input:-webkit-autofill:focus,
+    #leadForm input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #0d1a2d inset !important;
+      box-shadow: 0 0 0 1000px #0d1a2d inset !important;
+      -webkit-text-fill-color: #ffffff !important;
+      color: #ffffff !important;
+      caret-color: #ffffff !important;
+      transition: background-color 5000s ease-in-out 0s !important;
+    }
+  </style>
+</head>
+
+<body class="bg-brandDark text-white antialiased min-h-screen lg:h-screen lg:max-h-screen overflow-x-hidden lg:overflow-hidden flex flex-col">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFKLGFNK" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Top Slim Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] bg-white/10 z-50">
+    <div id="topProgressBar" class="h-full bg-brandOrange transition-all duration-300 ease-out" style="width: 10%;"></div>
+  </div>
+
+  <!-- Main Split Layout Container (Locked to Screen Height on Desktop) -->
+  <div class="w-full flex-1 lg:h-full lg:max-h-screen flex flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden">
+
+    <!-- LEFT COLUMN: Interactive Questionnaire Form -->
+    <div class="w-full lg:w-1/2 min-h-screen lg:min-h-0 lg:h-full lg:max-h-screen bg-brandDark flex flex-col justify-start lg:justify-between px-4 sm:px-8 lg:px-12 py-3 sm:py-5 lg:py-6 relative z-20 overflow-y-auto lg:overflow-hidden">
+
+      <!-- Header: FS Advisory Logo & Step indicator -->
+      <header class="flex items-center justify-between shrink-0 mb-2 sm:mb-3">
+        <!-- FS Advisory Official Logo -->
+        <a href="/" class="flex items-center group">
+          <img src="/logo2.svg" alt="FS Real Estate Advisory" 
+            class="h-6 sm:h-8 w-auto object-contain filter drop-shadow hover:opacity-90 transition-opacity" 
+            onerror="this.src='/images/Logo-light.png'" />
+        </a>
+
+        <!-- Question Counter Indicator -->
+        <div id="stepCounterBadge" class="text-[10px] sm:text-xs font-semibold tracking-wider text-white/60 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+          Question <span id="currentStepNum" class="text-white font-bold">1</span> of <span id="totalStepNum">10</span>
+        </div>
+      </header>
+
+      <!-- MOBILE ONLY: Dynamic Top Landmark Visual (Image Top on Mobile Only, Increased Height) -->
+      <div id="mobileHeroWrapper" class="lg:hidden w-full shrink-0 mb-3 sm:mb-4 rounded-2xl overflow-hidden relative h-48 sm:h-64 border border-white/10 shadow-lg">
+        <img id="mobileHeroImg" src="/image1.jpg" alt="Dubai Luxury Property" 
+          class="w-full h-full object-cover object-center transition-opacity duration-300 ease-out" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brandDark/85 via-transparent to-black/25 pointer-events-none"></div>
+      </div>
+
+      <!-- Center Question Box with Dynamic Slide Animation -->
+      <main class="my-auto py-1 sm:py-2 max-w-lg w-full mx-auto flex-1 flex flex-col justify-center">
+        <div id="quizContentArea" class="slide-up-enter w-full">
+          <!-- Dynamically populated by renderCurrentQuestion() -->
+        </div>
+      </main>
+
+      <!-- Mobile Floating Navigation (Previous & Next Controls) -->
+      <div id="mobileFloatingNav" class="lg:hidden fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-brandDark/90 backdrop-blur-md p-1.5 rounded-full border border-white/20 shadow-2xl">
+        <!-- Prev Button -->
+        <button id="mobilePrevBtn" type="button" onclick="navigatePrevious()" aria-label="Previous question"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all flex items-center justify-center text-white disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+          </svg>
+        </button>
+
+        <!-- Next Button -->
+        <button id="mobileNextBtn" type="button" onclick="handleOkClick()" aria-label="Next question"
+          class="w-9 h-9 rounded-full bg-brandOrange hover:bg-brandOrangeHover active:scale-95 transition-all flex items-center justify-center text-white shadow-md disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Immersive Dubai Landmark Visual -->
+    <div class="w-full lg:w-1/2 h-full max-h-screen relative overflow-hidden bg-brandDeep hidden lg:flex flex-col justify-end">
+      <!-- Background Image with smooth transition -->
+      <img id="rightHeroImg" src="/image1.jpg" alt="Dubai Luxury Property Investment - Burj Al Arab Coastline"
+        class="absolute inset-0 w-full h-full object-cover object-center transform scale-[1.01] transition-opacity duration-300 ease-out" />
+
+      <!-- Subtle Dark Overlay Gradient to enhance readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-transparent to-brandDark/20 pointer-events-none lg:bg-gradient-to-r lg:from-brandDark/60 lg:via-transparent lg:to-transparent"></div>
+
+      <!-- Bottom Floating Controls (Matching Reference Screen: Orange Down Arrow button) -->
+      <div class="relative z-20 p-6 sm:p-8 flex items-center justify-end">
+        <!-- Floating Nav Arrows (Chevron Next/Previous with keyboard cues) -->
+        <div class="flex items-center gap-2">
+          <!-- Up / Previous Button -->
+          <button id="floatingPrevBtn" type="button" aria-label="Previous question"
+            class="floating-nav-btn w-10 h-10 rounded-full flex items-center justify-center font-bold text-base disabled:opacity-30 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+            </svg>
+          </button>
+
+          <!-- Down / Next Button -->
+          <button id="floatingNextBtn" type="button" aria-label="Next question"
+            class="floating-nav-btn w-10 h-10 rounded-full flex items-center justify-center font-bold text-base disabled:opacity-30 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- intl-tel-input JS -->
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
+
+  <!-- Application Logic -->
+  <script>
+    // Configuration & Webhooks
+    const WEBHOOK_TOKEN = 'rf_webhook_hOk5M02RLb0GuYePJV_VNQR7mdXu0vbg_DWi7WlfuJ1XTsFQ68bTBt8ySEuRTXsf';
+    const CRM_WEBHOOK_URL = `/api/crm?token=${WEBHOOK_TOKEN}`;
+    const DIRECT_CRM_URL = `https://crm.coreunitysolutions.com/api/webhooks/leads?token=${WEBHOOK_TOKEN}`;
+    const N8N_WEBHOOK_URL = 'https://n8n.srv1625508.hstgr.cloud/webhook/979a4b97-a515-4ee0-96e3-5d0ddb475e99';
+    const N8N_AUTH_TOKEN = 'fsa_n8n_secret_token_2026_x99a';
+
+    // Capture & Persist UTM parameters across session
+    (function captureUtms() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        ['utm_source', 'utm_medium', 'utm_term', 'utm_content', 'utm_campaign', 'utm_id'].forEach(key => {
+          const val = params.get(key) || params.get(key.replace(/_([a-z])/g, (_, c) => c.toUpperCase()));
+          if (val) sessionStorage.setItem(key, val);
+        });
+      } catch (e) {}
+    })();
+
+    function getUtm(key) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(key) || sessionStorage.getItem(key) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    // Auto-detect visitor country by IP
+    let userDetectedCountry = 'ae';
+    (function detectVisitorCountry() {
+      const geoUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? '/geo'
+        : 'https://ipwho.is/';
+      fetch(geoUrl)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.success !== false && data.country_code) {
+            userDetectedCountry = data.country_code.toLowerCase();
+            if (itiInstance && typeof itiInstance.setCountry === 'function') {
+              itiInstance.setCountry(userDetectedCountry);
+              const phoneInput = document.getElementById('leadPhone');
+              if (phoneInput) applyPhoneLimit(phoneInput);
+            }
+          }
+        })
+        .catch(() => {});
+    })();
+
+    // Country specific phone number digit limits (excluding dial code)
+    const COUNTRY_PHONE_LIMITS = {
+      'pk': 10, 'ae': 9, 'in': 10, 'sa': 9, 'us': 10, 'ca': 10,
+      'gb': 10, 'om': 8, 'qa': 8, 'kw': 8, 'bh': 8, 'ru': 10,
+      'eg': 10, 'jo': 9, 'lb': 8, 'ph': 10, 'ng': 10, 'de': 11,
+      'fr': 9,  'it': 10, 'es': 9, 'au': 9, 'nz': 9, 'cn': 11,
+      'tr': 10, 'ir': 10, 'iq': 10, 'za': 9, 'ch': 9, 'sg': 8,
+      'my': 10, 'nl': 9,  'se': 9,  'no': 8
+    };
+
+    function getPhoneInputLimit(input) {
+      if (!input) return 10;
+      let code = '';
+      if (itiInstance && typeof itiInstance.getSelectedCountryData === 'function') {
+        const cData = itiInstance.getSelectedCountryData();
+        if (cData && cData.iso2) code = cData.iso2.toLowerCase();
+      }
+      let max = COUNTRY_PHONE_LIMITS[code] || 10;
+      const rawVal = (input.value || '').trim();
+      if (rawVal.startsWith('0')) max += 1;
+      return max;
+    }
+
+    function applyPhoneLimit(input) {
+      if (!input) return;
+      const max = getPhoneInputLimit(input);
+      let digitsOnly = (input.value || '').replace(/\D/g, '');
+      if (digitsOnly.length > max) {
+        digitsOnly = digitsOnly.slice(0, max);
+      }
+      if (input.value !== digitsOnly) {
+        input.value = digitsOnly;
+      }
+      input.maxLength = max;
+    }
+
+    // Currencies for Question 6
+    const currencyData = {
+      GBP: {
+        symbol: '£',
+        label: 'GBP (£)',
+        options: [
+          '£150k - £300k',
+          '£300k - £500k',
+          '£500k - £750k',
+          '£750k - £1m',
+          '£1m - £2m',
+          '£2m+',
+          'Open budget'
+        ]
+      },
+      USD: {
+        symbol: '$',
+        label: 'USD ($)',
+        options: [
+          '$200k - $400k',
+          '$400k - $650k',
+          '$650k - $1M',
+          '$1M - $1.3M',
+          '$1.3M - $2.5M',
+          '$2.5M+',
+          'Open budget'
+        ]
+      },
+      AED: {
+        symbol: 'AED',
+        label: 'AED (د.إ)',
+        options: [
+          'AED 750k - 1.5M',
+          'AED 1.5M - 2.5M',
+          'AED 2.5M - 3.5M',
+          'AED 3.5M - 5M',
+          'AED 5M - 10M',
+          'AED 10M+',
+          'Open budget'
+        ]
+      },
+      EUR: {
+        symbol: '€',
+        label: 'EUR (€)',
+        options: [
+          '€175k - €350k',
+          '€350k - €600k',
+          '€600k - €900k',
+          '€900k - €1.2M',
+          '€1.2M - €2.3M',
+          '€2.3M+',
+          'Open budget'
+        ]
+      }
+    };
+
+    let selectedCurrency = 'GBP';
+
+    // Questions list based on quiz.pdf
+    const quizQuestions = [
+      {
+        id: 1,
+        title: "Why are you interested in buying Dubai property?*",
+        subtitle: "Select all that apply — helps us match properties to your goals.",
+        isMulti: true,
+        bgImage: "/image1.jpg",
+        marketTip: "8-12% average tax-free rental yields + 10-year Golden Visa residency.",
+        options: [
+          "As an investment",
+          "As a holiday home",
+          "Own use",
+          "Relocating to Dubai"
+        ]
+      },
+      {
+        id: 2,
+        title: "What would your budget buy you back home right now?*",
+        subtitle: "Be honest - see what your exact capital secures in Dubai.",
+        comparisonStat: "That same budget buys a 4-bedroom villa with a private pool in Dubai.",
+        bgImage: "/image2.webp",
+        marketTip: "Dubai offers up to 3x more luxury square footage per pound than London or New York.",
+        options: [
+          "Studio / 1-bed flat",
+          "2-bed flat",
+          "3-bedroom",
+          "4-bedroom",
+          "5-bedroom"
+        ]
+      },
+      {
+        id: 3,
+        title: "What type of property are you looking for?*",
+        subtitle: "Select all property types that fit you.",
+        isMulti: true,
+        bgImage: "/image3.webp",
+        marketTip: "Prime waterfront and golf communities see the highest capital appreciation in Dubai.",
+        options: [
+          "Apartment",
+          "Townhouse",
+          "Penthouse",
+          "Villa"
+        ]
+      },
+      {
+        id: 4,
+        title: "Which villa lifestyle suits you?*",
+        subtitle: "We will match master communities to your lifestyle.",
+        isConditional: true, // Only if Villa or Townhouse selected in Q3
+        isMulti: true,
+        bgImage: "/image4.png",
+        marketTip: "Master communities feature crystal swimmable lagoons, private beaches & championship golf.",
+        options: [
+          "Beachfront",
+          "Golf-course",
+          "Family community",
+          "Branded luxury",
+          "Show me everything"
+        ]
+      },
+      {
+        id: 5,
+        title: "Ready or off-plan?*",
+        subtitle: "Off-plan villas start lower with flexible payment plans.",
+        bgImage: "/hero1.png",
+        marketTip: "Off-plan projects offer 60/40 payment plans with strong capital appreciation prior to handover.",
+        options: [
+          "Ready-to-move",
+          "Off-plan",
+          "Not sure yet"
+        ]
+      },
+      {
+        id: 6,
+        title: "What's your total budget?*",
+        subtitle: "Select your currency below to view equivalent tiers.",
+        hasCurrencyToggle: true,
+        bgImage: "/quiz-hero.jpg",
+        marketTip: "Reserve your luxury unit with just 10% to 20% initial booking deposit.",
+        options: [] // loaded dynamically from currencyData
+      },
+      {
+        id: 7,
+        title: "How would you like to structure your purchase?*",
+        subtitle: "Dubai developers provide 0% interest structured developer payment plans.",
+        bgImage: "/hero2.png",
+        marketTip: "0% interest developer plans with staged milestone payments linked to construction.",
+        options: [
+          "Cash",
+          "Mortgage",
+          "Not sure yet"
+        ]
+      },
+      {
+        id: 8,
+        title: "How soon are you looking to buy?*",
+        subtitle: "So we can prioritise what is most relevant for you.",
+        bgImage: "/hero3.png",
+        marketTip: "High-demand launches sell out within hours — early registration gets priority allocation.",
+        options: [
+          "ASAP",
+          "1-3 months",
+          "3-6 months",
+          "Just exploring"
+        ]
+      },
+      {
+        id: 9,
+        title: "Where should we send your matched properties?*",
+        subtitle: "Select your preferred delivery channels.",
+        isMulti: true,
+        bgImage: "/skyterraces-tower-sunset.jpg",
+        marketTip: "Instant digital brochures, floorplans, and VIP pricing delivered directly to you.",
+        options: [
+          "WhatsApp",
+          "Call",
+          "Email"
+        ]
+      },
+      {
+        id: 10,
+        title: "I have read and agree to the <a href=\"/privacy-policy.html\" target=\"_blank\" class=\"underline hover:text-brandOrange transition-colors\">Privacy Policy</a>. By submitting my details, I consent to FS Advisory For Real Estate LLC contacting me directly to share personalized investment opportunities that match my preferences. I am happy to receive relevant communications from FS Advisory For Real Estate LLC and understand that I can unsubscribe or withdraw my consent at any time.*",
+        subtitle: "",
+        bgImage: "/skyterraces-tower-sunset.jpg",
+        marketTip: "Official RERA Licensed Agency. Your privacy and details are 100% confidential and secure.",
+        options: [
+          "I accept",
+          "I don't accept"
+        ],
+        isConsent: true
+      }
+    ];
+
+    // State
+    let activeQuestionIndex = 0;
+    const userAnswers = {};
+    let itiInstance = null;
+    let showingLeadForm = false;
+    let showingThankYou = false;
+    let isTransitioning = false;
+    let isAlreadySubmitted = false;
+    try {
+      if (localStorage.getItem('fs_assessment_completed') === 'true' || localStorage.getItem('fs_quiz_completed') === 'true') {
+        isAlreadySubmitted = true;
+      }
+    } catch (e) {}
+
+    // Helper to check if question has an answer
+    function isQuestionAnswered(q) {
+      if (!q) return false;
+      const ans = userAnswers[q.id];
+      if (q.isConsent) {
+        return ans === "I accept";
+      }
+      if (q.isMulti) {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      return !!ans;
+    }
+
+    // Filter active questions based on condition (Q4 shown only if Q3 is Villa or Townhouse)
+    function getActiveQuestions() {
+      return quizQuestions.filter(q => {
+        if (!q.isConditional) return true;
+        const q3Answer = userAnswers[3];
+        if (Array.isArray(q3Answer)) {
+          return q3Answer.includes("Villa") || q3Answer.includes("Townhouse");
+        }
+        return q3Answer === "Villa" || q3Answer === "Townhouse";
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStep('enter');
+      setupGlobalListeners();
+    });
+
+    function setupGlobalListeners() {
+      // Floating Navigation Buttons
+      const floatingNext = document.getElementById('floatingNextBtn');
+      const floatingPrev = document.getElementById('floatingPrevBtn');
+
+      if (floatingNext) {
+        floatingNext.addEventListener('click', () => {
+          handleOkClick();
+        });
+      }
+
+      if (floatingPrev) {
+        floatingPrev.addEventListener('click', () => {
+          navigatePrevious();
+        });
+      }
+
+      // Keyboard navigation (Enter to advance, numbers 1-9 to pick)
+      document.addEventListener('keydown', (e) => {
+        if (showingLeadForm || showingThankYou || isTransitioning) return;
+
+        if (e.key === 'Enter') {
+          const currentList = getActiveQuestions();
+          const currentQ = currentList[activeQuestionIndex];
+          if (userAnswers[currentQ.id]) {
+            handleOkClick();
+          }
+        } else if (e.key >= '1' && e.key <= '9') {
+          const optIdx = parseInt(e.key) - 1;
+          const currentList = getActiveQuestions();
+          const currentQ = currentList[activeQuestionIndex];
+          const opts = currentQ.hasCurrencyToggle ? currencyData[selectedCurrency].options : currentQ.options;
+          if (opts && opts[optIdx]) {
+            selectOption(opts[optIdx]);
+          }
+        } else if (e.key === 'ArrowUp') {
+          navigatePrevious();
+        } else if (e.key === 'ArrowDown') {
+          handleOkClick();
+        }
+      });
+    }
+
+    // Animated transition between steps (Slide Up for Next, Slide Down for Prev)
+    function transitionStep(direction, callback) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      const contentArea = document.getElementById('quizContentArea');
+      const exitClass = direction === 'next' ? 'slide-up-exit' : 'slide-down-exit';
+      const enterClass = direction === 'next' ? 'slide-up-enter' : 'slide-down-enter';
+
+      contentArea.className = exitClass;
+
+      setTimeout(() => {
+        callback();
+        contentArea.className = enterClass;
+        setTimeout(() => {
+          isTransitioning = false;
+        }, 320);
+      }, 200);
+    }
+
+    function renderStep(direction = 'next') {
+      const contentArea = document.getElementById('quizContentArea');
+
+      // If user has already submitted the quiz previously, display the locked completed view
+      if (isAlreadySubmitted) {
+        renderAlreadySubmitted(contentArea);
+        const badge = document.getElementById('stepCounterBadge');
+        if (badge) badge.textContent = 'Completed ✓';
+        const prog = document.getElementById('topProgressBar');
+        if (prog) prog.style.width = '100%';
+        const mobileFloatingNav = document.getElementById('mobileFloatingNav');
+        if (mobileFloatingNav) mobileFloatingNav.style.display = 'none';
+        const prevBtn = document.getElementById('floatingPrevBtn');
+        const nextBtn = document.getElementById('floatingNextBtn');
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+      }
+
+      const activeList = getActiveQuestions();
+      const totalSteps = activeList.length;
+
+      // Update counters & progress
+      const currentStepNum = activeQuestionIndex + 1;
+      document.getElementById('currentStepNum').textContent = showingLeadForm ? totalSteps : currentStepNum;
+      document.getElementById('totalStepNum').textContent = totalSteps;
+
+      const progressPercent = showingThankYou ? 100 : Math.min(100, (currentStepNum / (totalSteps + 1)) * 100);
+      document.getElementById('topProgressBar').style.width = `${progressPercent}%`;
+
+      // Update prev/next floating buttons (both desktop and mobile)
+      const prevBtn = document.getElementById('floatingPrevBtn');
+      const nextBtn = document.getElementById('floatingNextBtn');
+      const mobilePrev = document.getElementById('mobilePrevBtn');
+      const mobileNext = document.getElementById('mobileNextBtn');
+      const mobileFloatingNav = document.getElementById('mobileFloatingNav');
+
+      if (mobileFloatingNav) {
+        mobileFloatingNav.style.display = showingThankYou ? 'none' : 'flex';
+      }
+
+      const isPrevDisabled = activeQuestionIndex === 0 && !showingLeadForm;
+      if (prevBtn) prevBtn.disabled = isPrevDisabled;
+      if (mobilePrev) mobilePrev.disabled = isPrevDisabled;
+      
+      const currentQ = activeList[activeQuestionIndex];
+      const hasAnswer = currentQ ? isQuestionAnswered(currentQ) : false;
+      const isNextDisabled = !hasAnswer && !showingLeadForm;
+      if (nextBtn) nextBtn.disabled = isNextDisabled;
+      if (mobileNext) mobileNext.disabled = isNextDisabled;
+
+      // Update Right Side (Desktop) & Top (Mobile) Hero Images smoothly
+      const rightHeroImg = document.getElementById('rightHeroImg');
+      const mobileHeroImg = document.getElementById('mobileHeroImg');
+      const mobileHeroWrapper = document.getElementById('mobileHeroWrapper');
+      const marketTipText = document.getElementById('marketTipText');
+      const targetImg = currentQ ? (currentQ.bgImage || '/image1.jpg') : '/quiz-hero.jpg';
+      const targetTip = currentQ ? (currentQ.marketTip || '8-12% average tax-free rental yields in Dubai.') : 'Personalized Dubai property shortlist tailored to your investment criteria.';
+
+      if (mobileHeroWrapper) {
+        mobileHeroWrapper.style.display = showingThankYou ? 'none' : '';
+      }
+
+      [rightHeroImg, mobileHeroImg].forEach(img => {
+        if (img && targetImg) {
+          if (!img.src.endsWith(targetImg)) {
+            img.style.opacity = '0.2';
+            setTimeout(() => {
+              img.src = targetImg;
+              img.style.opacity = '1';
+            }, 140);
+          }
+        }
+      });
+      if (marketTipText) {
+        marketTipText.textContent = targetTip;
+      }
+
+      if (showingThankYou) {
+        renderThankYou(contentArea);
+      } else if (showingLeadForm) {
+        renderLeadCaptureForm(contentArea);
+      } else {
+        renderQuestion(contentArea, currentQ, activeQuestionIndex, totalSteps);
+      }
+    }
+
+    function renderQuestion(container, q, index, total) {
+      showingLeadForm = false;
+      showingThankYou = false;
+
+      const answered = isQuestionAnswered(q);
+      const options = q.hasCurrencyToggle ? currencyData[selectedCurrency].options : q.options;
+
+      let html = `
+        <div class="space-y-2 sm:space-y-2.5">
+          <!-- Question Title with Number Prefix -->
+          ${q.isConsent ? `
+          <div class="text-xs sm:text-sm text-slate-200 font-normal leading-relaxed">
+            <span class="text-white font-bold text-sm sm:text-base mr-1.5">${index + 1} &rarr;</span>
+            <span>${q.title}</span>
+          </div>
+          ` : `
+          <h2 class="text-base sm:text-xl lg:text-[22px] font-extrabold text-white leading-tight tracking-tight flex items-baseline gap-2">
+            <span class="text-brandOrange font-bold text-lg sm:text-2xl">${index + 1} &rarr;</span>
+            <span>${q.title}</span>
+          </h2>
+          `}
+
+          <!-- Subtitle -->
+          ${q.subtitle ? `<p class="text-xs text-slate-300 font-normal">${q.subtitle}</p>` : ''}
+      `;
+
+      // Currency Switcher if Q6
+      if (q.hasCurrencyToggle) {
+        html += `
+          <div class="flex items-center gap-1.5 pt-0.5 pb-1 flex-wrap">
+            <span class="text-[11px] text-white/60 font-medium mr-1">Currency:</span>
+            ${Object.keys(currencyData).map(curr => `
+              <button type="button" onclick="setCurrency('${curr}')" 
+                class="currency-pill px-2.5 py-0.5 rounded text-[11px] font-semibold cursor-pointer ${selectedCurrency === curr ? 'active' : ''}">
+                ${currencyData[curr].label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // Compact Options List (Fits on screen without vertical scroll)
+      html += `
+        <div class="space-y-2 pt-1">
+          ${options.map((opt, i) => {
+            const isSelected = q.isMulti 
+              ? (Array.isArray(userAnswers[q.id]) && userAnswers[q.id].includes(opt))
+              : (userAnswers[q.id] === opt);
+            return `
+              <div onclick="selectOption('${escapeQuotes(opt)}', this)" 
+                class="quiz-option-card flex items-center justify-between px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg ${isSelected ? 'selected' : ''}">
+                <div class="flex items-center gap-2.5">
+                  ${q.isConsent ? '' : `
+                  <span class="w-5 h-5 rounded bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-bold text-white/80 shrink-0">
+                    ${i + 1}
+                  </span>
+                  `}
+                  <span class="text-xs sm:text-sm font-semibold text-white tracking-wide">${opt}</span>
+                </div>
+                <!-- Checkmark Icon -->
+                <div class="check-icon w-5 h-5 rounded-full bg-brandOrange flex items-center justify-center shrink-0">
+                  <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Special Warning Banner for Consent Question if "I don't accept" is selected
+      if (q.isConsent) {
+        html += `
+          <div id="consentWarningBox" class="p-2.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[11px] sm:text-xs text-amber-200 flex items-center gap-2 mt-2 ${userAnswers[q.id] === "I don't accept" ? '' : 'hidden'}">
+            <span class="text-sm">⚠️</span>
+            <span>Consent is required to unlock your personalized Dubai property shortlist. Please select "I accept" to proceed.</span>
+          </div>
+        `;
+      }
+
+      // Special Comparison Stat Banner for Q2 if selected
+      if (q.id === 2 && userAnswers[q.id]) {
+        html += `
+          <div id="q2ComparisonBox" class="p-2 sm:p-2.5 rounded-lg bg-brandOrange/15 border border-brandOrange/40 text-[11px] sm:text-xs font-semibold text-white flex items-center gap-2 mt-2">
+            <span class="text-sm">✨</span>
+            <span>${q.comparisonStat}</span>
+          </div>
+        `;
+      }
+
+      // OK / Submit Button & Back button & Enter hint
+      html += `
+        <div class="pt-2 sm:pt-3 flex items-center gap-2 sm:gap-2.5 flex-wrap">
+          <button id="okBtn" type="button" onclick="handleOkClick()" ${!answered ? 'disabled' : ''}
+            class="btn-ok px-6 py-2.5 rounded-md text-xs sm:text-sm font-bold text-white tracking-wide flex items-center gap-1.5 cursor-pointer">
+            <span>${q.isConsent ? 'Submit' : (q.isMulti ? 'Continue' : 'OK')}</span>
+            ${!q.isConsent ? `
+            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>` : ''}
+          </button>
+
+          ${index > 0 ? `
+            <button type="button" onclick="navigatePrevious()" aria-label="Previous Question"
+              class="px-3.5 py-2 rounded-md text-xs font-semibold text-white/80 hover:text-white bg-white/10 hover:bg-white/15 border border-white/20 transition-all flex items-center gap-1 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+              <span>Previous</span>
+            </button>
+          ` : ''}
+
+          <span class="text-[11px] text-white/50 hidden sm:inline-block">press <strong class="text-white/80 font-semibold">Enter ↵</strong></span>
+        </div>
+      `;
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'");
+    }
+
+    let autoAdvanceTimer = null;
+
+    // Set Currency
+    window.setCurrency = function(currency) {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      selectedCurrency = currency;
+      const currentList = getActiveQuestions();
+      const currentQ = currentList[activeQuestionIndex];
+      delete userAnswers[currentQ.id];
+      renderStep('next');
+    };
+
+    // Option Selection: Multi-select supports toggling; Single-select auto-advances
+    window.selectOption = function(optionValue, element) {
+      const activeList = getActiveQuestions();
+      const currentQ = activeList[activeQuestionIndex];
+
+      // Multi-Select question logic (Q1, Q3, Q4, Q9)
+      if (currentQ.isMulti) {
+        if (!Array.isArray(userAnswers[currentQ.id])) {
+          userAnswers[currentQ.id] = [];
+        }
+        const existingIdx = userAnswers[currentQ.id].indexOf(optionValue);
+        if (existingIdx > -1) {
+          userAnswers[currentQ.id].splice(existingIdx, 1);
+          if (element) element.classList.remove('selected');
+        } else {
+          userAnswers[currentQ.id].push(optionValue);
+          if (element) element.classList.add('selected');
+        }
+
+        const hasSelection = userAnswers[currentQ.id].length > 0;
+        const okBtn = document.getElementById('okBtn');
+        if (okBtn) okBtn.disabled = !hasSelection;
+        const nextBtn = document.getElementById('floatingNextBtn');
+        if (nextBtn) nextBtn.disabled = !hasSelection;
+        const mobileNext = document.getElementById('mobileNextBtn');
+        if (mobileNext) mobileNext.disabled = !hasSelection;
+
+        // Do NOT auto-advance multi-select questions so the user can choose multiple options
+        return;
+      }
+
+      // Consent Question Logic (Q10)
+      if (currentQ.isConsent) {
+        userAnswers[currentQ.id] = optionValue;
+        const cards = document.querySelectorAll('.quiz-option-card');
+        cards.forEach(card => card.classList.remove('selected'));
+        if (element) element.classList.add('selected');
+
+        const okBtn = document.getElementById('okBtn');
+        const nextBtn = document.getElementById('floatingNextBtn');
+        const mobileNext = document.getElementById('mobileNextBtn');
+        const warn = document.getElementById('consentWarningBox');
+
+        if (optionValue === "I don't accept") {
+          if (okBtn) okBtn.disabled = true;
+          if (nextBtn) nextBtn.disabled = true;
+          if (mobileNext) mobileNext.disabled = true;
+          if (warn) warn.classList.remove('hidden');
+          if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+          return;
+        } else {
+          // "I accept"
+          if (okBtn) okBtn.disabled = false;
+          if (nextBtn) nextBtn.disabled = false;
+          if (mobileNext) mobileNext.disabled = false;
+          if (warn) warn.classList.add('hidden');
+          if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = setTimeout(() => {
+            handleOkClick();
+          }, 450);
+          return;
+        }
+      }
+
+      // Single-Select question logic
+      userAnswers[currentQ.id] = optionValue;
+
+      // 1. Instantly highlight the clicked card in DOM
+      const cards = document.querySelectorAll('.quiz-option-card');
+      cards.forEach(card => card.classList.remove('selected'));
+      if (element) {
+        element.classList.add('selected');
+      }
+
+      // 2. Enable OK button and next floating buttons
+      const okBtn = document.getElementById('okBtn');
+      if (okBtn) okBtn.disabled = false;
+      const nextBtn = document.getElementById('floatingNextBtn');
+      if (nextBtn) nextBtn.disabled = false;
+      const mobileNext = document.getElementById('mobileNextBtn');
+      if (mobileNext) mobileNext.disabled = false;
+
+      // 3. Show Q2 comparison stat if on Question 2
+      if (currentQ.id === 2 && currentQ.comparisonStat) {
+        let q2Stat = document.getElementById('q2ComparisonBox');
+        if (!q2Stat && element && element.parentNode) {
+          const compDiv = document.createElement('div');
+          compDiv.id = 'q2ComparisonBox';
+          compDiv.className = 'p-2 sm:p-2.5 rounded-lg bg-brandOrange/15 border border-brandOrange/40 text-[11px] sm:text-xs font-semibold text-white flex items-center gap-2 mt-2';
+          compDiv.innerHTML = `<span class="text-sm">✨</span><span>${currentQ.comparisonStat}</span>`;
+          element.parentNode.after(compDiv);
+        }
+      }
+
+      // 4. Smooth auto-advance for single-select questions
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      const delayMs = currentQ.id === 2 ? 650 : 250;
+      autoAdvanceTimer = setTimeout(() => {
+        handleOkClick();
+      }, delayMs);
+    };
+
+    // Advance to next question or lead capture form with animated slide up
+    window.handleOkClick = function() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      if (isTransitioning) return;
+
+      const activeList = getActiveQuestions();
+      const currentQ = activeList[activeQuestionIndex];
+
+      if (!isQuestionAnswered(currentQ)) return;
+
+      if (activeQuestionIndex < activeList.length - 1) {
+        transitionStep('next', () => {
+          activeQuestionIndex++;
+          renderStep('next');
+        });
+      } else {
+        // All questions answered, advance to Lead Capture form
+        transitionStep('next', () => {
+          showingLeadForm = true;
+          renderStep('next');
+        });
+      }
+    };
+
+    // Navigate previous with animated slide down
+    function navigatePrevious() {
+      if (isTransitioning) return;
+
+      if (showingThankYou) {
+        transitionStep('prev', () => {
+          showingThankYou = false;
+          showingLeadForm = true;
+          renderStep('prev');
+        });
+        return;
+      }
+
+      if (showingLeadForm) {
+        transitionStep('prev', () => {
+          showingLeadForm = false;
+          const activeList = getActiveQuestions();
+          activeQuestionIndex = activeList.length - 1;
+          renderStep('prev');
+        });
+        return;
+      }
+
+      if (activeQuestionIndex > 0) {
+        transitionStep('prev', () => {
+          activeQuestionIndex--;
+          renderStep('prev');
+        });
+      }
+    }
+
+    // Render Compact Lead Capture Form (No Scroll)
+    function renderLeadCaptureForm(container) {
+      const deliveryMethod = userAnswers[9] || "WhatsApp";
+
+      let deliveryIcon = `
+        <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.665-.699c.971.53 1.769.815 2.795.815 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm0 10.514c-.888 0-1.688-.258-2.392-.705l-.171-.108-1.776.466.474-1.733-.119-.189c-.496-.788-.758-1.517-.758-2.479 0-2.618 2.13-4.748 4.748-4.748 2.618 0 4.748 2.13 4.748 4.748 0 2.619-2.13 4.749-4.748 4.749z"/></svg>
+      `;
+
+      if (deliveryMethod === "Call") {
+        deliveryIcon = `
+          <svg class="w-3.5 h-3.5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+        `;
+      } else if (deliveryMethod === "Email") {
+        deliveryIcon = `
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-3">
+          <!-- Back button -->
+          <button type="button" onclick="navigatePrevious()" class="inline-flex items-center gap-1 text-[11px] text-white/60 hover:text-white transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+            <span>Back to questions</span>
+          </button>
+
+          <!-- Delivery Mode Notification Badge -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-[11px] font-semibold text-white">
+            ${deliveryIcon}
+            <span>Sending via <strong>${deliveryMethod}</strong></span>
+          </div>
+
+          <!-- Main Heading -->
+          <h2 class="text-lg sm:text-xl font-extrabold text-white leading-tight tracking-tight">
+            Your Dubai Shortlist is Ready
+          </h2>
+
+          <p class="text-[11px] sm:text-xs text-slate-300 font-normal">
+            Where should we send your matched property inventory, brochures & floorplans?
+          </p>
+
+          <!-- Form Fields (Compact) -->
+          <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="space-y-2.5 pt-1">
+            <!-- Full Name -->
+            <div>
+              <label class="block text-[10px] font-semibold text-white/80 uppercase tracking-wider mb-1">Full Name *</label>
+              <input type="text" id="leadName" required placeholder="e.g. David Harrison"
+                class="w-full text-xs sm:text-sm" />
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label class="block text-[10px] font-semibold text-white/80 uppercase tracking-wider mb-1">Phone Number (WhatsApp) *</label>
+              <input type="tel" id="leadPhone" required placeholder="50 123 4567" class="w-full text-xs" />
+              <div id="phoneError" class="text-red-400 text-[10px] mt-0.5 hidden">Please enter a valid phone number.</div>
+            </div>
+
+            <!-- Email Address -->
+            <div>
+              <label class="block text-[10px] font-semibold text-white/80 uppercase tracking-wider mb-1">Email Address *</label>
+              <input type="email" id="leadEmail" required placeholder="name@company.com"
+                class="w-full text-xs sm:text-sm" />
+            </div>
+
+            <!-- Perks Summary Box -->
+            <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white/80">
+              <div class="flex items-center gap-1.5 text-white font-medium">
+                <span class="text-brandOrange font-bold">✓</span>
+                <span>Direct Developer Pricing & Payment Plans</span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitLeadBtn"
+              class="btn-ok w-full py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold text-white tracking-wide shadow-md flex items-center justify-center gap-1.5 cursor-pointer mt-2">
+              <span>Unlock My Dubai Shortlist →</span>
+            </button>
+          </form>
+
+          <div class="text-[10px] text-center text-white/40">
+            🔒 100% Confidential. Official RERA Registered Brokerage.
+          </div>
+        </div>
+      `;
+
+      // Initialize intl-tel-input
+      const phoneInput = document.getElementById('leadPhone');
+      if (phoneInput && window.intlTelInput) {
+        itiInstance = window.intlTelInput(phoneInput, {
+          initialCountry: userDetectedCountry || "ae",
+          preferredCountries: ["ae", "gb", "us", "sa", "qa", "kw", "in", "pk", "de", "fr"],
+          separateDialCode: true,
+          utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js",
+        });
+
+        phoneInput.addEventListener('keydown', function(e) {
+          if (['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'].includes(e.key) || e.ctrlKey || e.metaKey) return;
+          if (!/\d/.test(e.key)) { e.preventDefault(); return; }
+          const max = getPhoneInputLimit(this);
+          const curDigits = this.value.replace(/\D/g, '').length;
+          if (this.selectionEnd <= this.selectionStart && curDigits >= max) {
+            e.preventDefault();
+          }
+        });
+
+        phoneInput.addEventListener('input', function() {
+          applyPhoneLimit(this);
+          const err = document.getElementById('phoneError');
+          if (err) err.classList.add('hidden');
+        });
+
+        phoneInput.addEventListener('countrychange', function() {
+          this.value = '';
+          applyPhoneLimit(this);
+          const err = document.getElementById('phoneError');
+          if (err) err.classList.add('hidden');
+        });
+
+        applyPhoneLimit(phoneInput);
+      }
+    }
+
+    // Helper to format question answers (strings or arrays)
+    function formatAns(val) {
+      if (val === undefined || val === null || val === '') return 'Not specified';
+      if (Array.isArray(val)) return val.length ? val.join(', ') : 'Not specified';
+      return String(val);
+    }
+
+    // Submit Lead with Full CRM Parameters & All Questions in key_requirement
+    window.handleLeadSubmit = async function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('leadName').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const phoneInput = document.getElementById('leadPhone');
+      const phoneError = document.getElementById('phoneError');
+      const submitBtn = document.getElementById('submitLeadBtn');
+
+      if (!name || !email) return;
+
+      // Robust Phone Number normalization
+      let rawPhone = phoneInput ? phoneInput.value.trim() : '';
+      let formattedPhone = rawPhone;
+      try {
+        if (itiInstance && typeof itiInstance.getNumber === 'function') {
+          const num = itiInstance.getNumber();
+          if (num && num.startsWith('+') && num.length > 7) formattedPhone = num;
+        }
+        if (!formattedPhone || !formattedPhone.startsWith('+')) {
+          if (itiInstance && typeof itiInstance.getSelectedCountryData === 'function') {
+            const cData = itiInstance.getSelectedCountryData();
+            if (cData && cData.dialCode) {
+              let cleanDigits = rawPhone.replace(/\D/g, '');
+              if (cleanDigits.startsWith('0')) cleanDigits = cleanDigits.substring(1);
+              formattedPhone = '+' + cData.dialCode + cleanDigits;
+            }
+          }
+        }
+      } catch (err) {}
+
+      // Validate exact phone digit limit based on selected country
+      const limit = getPhoneInputLimit(phoneInput);
+      const cleanDigits = rawPhone.replace(/\D/g, '');
+      const minRequired = rawPhone.startsWith('0') ? limit : (limit - 1);
+
+      if (!formattedPhone || cleanDigits.length < minRequired) {
+        if (phoneError) {
+          phoneError.textContent = `Please enter a valid ${limit}-digit phone number.`;
+          phoneError.classList.remove('hidden');
+        }
+        phoneInput.focus();
+        return;
+      } else {
+        if (phoneError) phoneError.classList.add('hidden');
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <span>Curating Shortlist...</span>
+      `;
+
+      // Gather UTMs (from URL or persisted in sessionStorage)
+      const utmCampaign = getUtm('utm_campaign') || 'Dubai Property Match Campaign';
+      const utmSource = getUtm('utm_source') || 'Google Ads';
+      const utmMedium = getUtm('utm_medium') || 'Interactive Assessment';
+      const utmTerm = getUtm('utm_term') || '';
+      const utmContent = getUtm('utm_content') || '';
+      const utmId = getUtm('utm_id') || '';
+
+      // Format complete Questions and Answers separated by "|" pipe sign on separate lines
+      const keyRequirementParts = [
+        `Q1: Why are you interested in buying Dubai property? | ${formatAns(userAnswers[1])}`,
+        `Q2: What would your budget buy you back home right now? | ${formatAns(userAnswers[2])}`,
+        `Q3: What type of property are you looking for? | ${formatAns(userAnswers[3])}`,
+        userAnswers[4] ? `Q4: Which villa lifestyle suits you? | ${formatAns(userAnswers[4])}` : null,
+        `Q5: Ready or off-plan? | ${formatAns(userAnswers[5])}`,
+        `Q6: What's your total budget? | ${formatAns(userAnswers[6])} (${selectedCurrency})`,
+        `Q7: How would you like to structure your purchase? | ${formatAns(userAnswers[7])}`,
+        `Q8: How soon are you looking to buy? | ${formatAns(userAnswers[8])}`,
+        `Q9: Where should we send your matched properties? | ${formatAns(userAnswers[9])}`,
+        userAnswers[10] ? `Q10: Privacy Policy Consent | ${formatAns(userAnswers[10])}` : null
+      ].filter(Boolean);
+
+      const keyRequirement = keyRequirementParts.join(' | ');
+      const internalNotes = keyRequirement;
+
+      const propertyTypeVal = formatAns(userAnswers[3]) || 'Residential';
+      const purposeVal = formatAns(userAnswers[1]) || 'Investment';
+      const timelineVal = formatAns(userAnswers[8]) || 'Immediate';
+      const paymentVal = formatAns(userAnswers[7]) || 'Developer Payment Plan';
+      const projectName = 'Dubai Property Shortlist';
+
+      // Full CRM & n8n payload matching other landing pages
+      const payload = {
+        name: name,
+        phone: formattedPhone,
+        email: email,
+        source: utmSource,
+        sub_source: 'FS Advisory - Dubai Property Assessment',
+        utm_campaign: utmCampaign,
+        campaign_url: window.location.href,
+        project: projectName,
+        developer: 'FS Advisory Portfolio',
+        community: 'Dubai Prime Communities',
+        property_type: propertyTypeVal,
+        key_requirement: keyRequirement,
+        consent: formatAns(userAnswers[10]) || 'Accepted',
+        activity_description: 'Client completed 10-Step Dubai Property Assessment. Key Requirements: ' + keyRequirement,
+        primaryPhone: formattedPhone,
+        subSource: 'FS Advisory - Dubai Property Assessment',
+        customerCity: 'Dubai',
+        customerCountry: 'UAE',
+        purpose: purposeVal,
+        enquiredFor: 'Buy',
+        propertyType: 'Residential',
+        propertySubType: propertyTypeVal,
+        projects: projectName,
+        enquiredProperties: projectName,
+        enquiredCommunity: 'Dubai Prime Communities',
+        enquiredCity: 'Dubai',
+        enquiredCountry: 'UAE',
+        possessionNeededBy: timelineVal,
+        paymentPlan: paymentVal,
+        campaign: utmCampaign,
+        utmSource: utmSource,
+        utmMedium: utmMedium,
+        utmTerm: utmTerm,
+        utmContent: utmContent,
+        utmUrl: window.location.href,
+        utmCampaign: utmCampaign,
+        utmId: utmId,
+        internalNotes: internalNotes,
+        user_answers: userAnswers,
+        currency: selectedCurrency,
+        tags: ['Assessment Lead', 'High Intent', 'Website Lead', propertyTypeVal].filter(Boolean)
+      };
+
+      // Store in localStorage & sessionStorage
+      sessionStorage.setItem('registered', 'true');
+      try {
+        localStorage.setItem('fs_quiz_lead', JSON.stringify({ 
+          name, 
+          phone: formattedPhone, 
+          email, 
+          userAnswers, 
+          keyRequirement 
+        }));
+      } catch (err) {}
+
+      // Fire conversion pixels if available
+      try { if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Dubai Property Assessment' }); } catch (e) {}
+      try { if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: 'AW-XXXXXXXXX/XXXXXXX' }); } catch (e) {}
+
+      console.log('Submitting Assessment Lead payload:', payload);
+
+      // 1. Send to n8n Webhook
+      fetch(N8N_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'cors',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': N8N_AUTH_TOKEN
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => console.log('n8n Webhook Success:', data))
+      .catch(err => console.error('n8n webhook error:', err));
+
+      // 2. Send to CRM Webhook (Localhost Proxy with Direct Fallback)
+      fetch(CRM_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'cors',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + WEBHOOK_TOKEN
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => {
+        console.log('CRM Webhook status:', res.status);
+        if (!res.ok) {
+          console.warn('CRM endpoint returned non-200 (' + res.status + '), attempting direct CRM endpoint...');
+          fetch(DIRECT_CRM_URL, {
+            method: 'POST',
+            mode: 'cors',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + WEBHOOK_TOKEN
+            },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+      })
+      .catch(err => {
+        console.error('CRM Webhook error:', err);
+        fetch(DIRECT_CRM_URL, {
+          method: 'POST',
+          mode: 'cors',
+          keepalive: true,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + WEBHOOK_TOKEN
+          },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      });
+
+      // Save submission flag in localStorage so returning visitors see the locked completed screen
+      try {
+        localStorage.setItem('fs_quiz_completed', 'true');
+        localStorage.setItem('fs_quiz_completed_time', new Date().toISOString());
+        localStorage.setItem('fs_quiz_lead', JSON.stringify({ name, email, phone: formattedPhone }));
+      } catch (err) {}
+
+      // Save complete lead criteria in localStorage
+      try {
+        const leadObj = { 
+          name, 
+          email, 
+          phone: formattedPhone, 
+          userAnswers, 
+          propertyType: propertyTypeVal, 
+          budget: formatAns(userAnswers[6]), 
+          currency: selectedCurrency, 
+          purpose: purposeVal,
+          keyRequirement 
+        };
+        localStorage.setItem('fs_assessment_completed', 'true');
+        localStorage.setItem('fs_assessment_completed_time', new Date().toISOString());
+        localStorage.setItem('fs_assessment_lead', JSON.stringify(leadObj));
+        localStorage.setItem('fs_quiz_completed', 'true');
+        localStorage.setItem('fs_quiz_completed_time', new Date().toISOString());
+        localStorage.setItem('fs_quiz_lead', JSON.stringify(leadObj));
+      } catch (err) {}
+
+      // Full page reload & redirect to thank-you page for marketing trigger counting
+      setTimeout(() => {
+        const currentSearch = window.location.search;
+        const targetUrl = '/thank-you' + (currentSearch ? currentSearch + '&source=assessment' : '?source=assessment');
+        window.location.href = targetUrl;
+      }, 350);
+    };
+
+    // Render Compact Thank You / Matched Results (No Scroll)
+    function renderThankYou(container) {
+      const stored = localStorage.getItem('fs_quiz_lead');
+      const leadData = stored ? JSON.parse(stored) : { name: "Client" };
+
+      const waMsg = encodeURIComponent(
+        `Hello FS Advisory, I completed the Dubai Property Assessment. My name is ${leadData.name}. I am looking for a ${formatAns(userAnswers[3])} with budget ${formatAns(userAnswers[6])} (${selectedCurrency}). Please share the matched shortlist.`
+      );
+
+      container.innerHTML = `
+        <div class="space-y-4 text-center py-2">
+          <!-- Animated Check Circle -->
+          <div class="w-12 h-12 rounded-full bg-emerald-500/20 border-2 border-emerald-400 mx-auto flex items-center justify-center">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brandOrange/20 border border-brandOrange/40 text-[10px] font-bold text-brandOrange uppercase tracking-wider mb-1">
+              Match Complete
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+              We Matched 7 Dubai Properties For You!
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-300 max-w-sm mx-auto mt-1">
+              Thank you, <strong class="text-white">${leadData.name}</strong>. Your personalized shortlist & VIP price sheet are ready.
+            </p>
+          </div>
+
+          <!-- Summary Breakdown Card (Compact) -->
+          <div class="text-left bg-white/5 border border-white/10 rounded-xl p-3.5 space-y-1.5 max-w-sm mx-auto text-xs">
+            <div class="text-[10px] font-bold text-white/50 uppercase tracking-wider mb-0.5">Your Match Criteria:</div>
+            <div class="flex justify-between py-0.5 border-b border-white/10">
+              <span class="text-white/60">Primary Purpose:</span>
+              <span class="font-semibold text-white">${formatAns(userAnswers[1])}</span>
+            </div>
+            <div class="flex justify-between py-0.5 border-b border-white/10">
+              <span class="text-white/60">Property Type:</span>
+              <span class="font-semibold text-white">${formatAns(userAnswers[3])}</span>
+            </div>
+            <div class="flex justify-between py-0.5">
+              <span class="text-white/60">Budget Tier:</span>
+              <span class="font-semibold text-brandOrange">${formatAns(userAnswers[6])} (${selectedCurrency})</span>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="space-y-2 max-w-sm mx-auto pt-1">
+            <a href="https://wa.me/971524474422?text=${waMsg}" target="_blank"
+              class="w-full py-2.5 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 transition-all text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.665-.699c.971.53 1.769.815 2.795.815 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm0 10.514c-.888 0-1.688-.258-2.392-.705l-.171-.108-1.776.466.474-1.733-.119-.189c-.496-.788-.758-1.517-.758-2.479 0-2.618 2.13-4.748 4.748-4.748 2.618 0 4.748 2.13 4.748 4.748 0 2.619-2.13 4.749-4.748 4.749z"/></svg>
+              <span>Instant Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render "Already Submitted" Screen when customer returns to the quiz
+    function renderAlreadySubmitted(container) {
+      showingLeadForm = false;
+      showingThankYou = false;
+
+      const stored = localStorage.getItem('fs_quiz_lead');
+      const leadData = stored ? JSON.parse(stored) : { name: "Client" };
+      const waMsg = encodeURIComponent(
+        `Hello FS Advisory, I previously completed the Dubai Property Assessment. My name is ${leadData.name}. I would like to check the status of my shortlisted properties.`
+      );
+
+      container.innerHTML = `
+        <div class="space-y-4 text-center py-2 max-w-md mx-auto">
+          <!-- Animated Check Circle -->
+          <div class="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-400 mx-auto flex items-center justify-center">
+            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">
+              Assessment Already Completed ✓
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+              You Have Already Submitted This Assessment
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-300 max-w-sm mx-auto mt-1.5 leading-relaxed">
+              Thank you, <strong class="text-white">${leadData.name}</strong>. We already have your requirements registered. Duplicate submissions are locked to prevent duplicate processing.
+            </p>
+          </div>
+
+          <!-- Status Card -->
+          <div class="text-left bg-white/5 border border-white/10 rounded-xl p-3.5 space-y-2 max-w-sm mx-auto text-xs">
+            <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+              <span class="text-white/60">Submission Status:</span>
+              <span class="font-bold text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Received & In Review
+              </span>
+            </div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+              <span class="text-white/60">Registered Name:</span>
+              <span class="font-semibold text-white">${leadData.name}</span>
+            </div>
+            <p class="text-[11px] text-white/50 pt-0.5">
+              Your senior Dubai property advisor is already preparing your VIP shortlist. You can connect with us directly on WhatsApp below.
+            </p>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="space-y-2.5 max-w-sm mx-auto pt-1">
+            <a href="https://wa.me/971524474422?text=${waMsg}" target="_blank"
+              class="w-full py-2.5 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 transition-all text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.665-.699c.971.53 1.769.815 2.795.815 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm0 10.514c-.888 0-1.688-.258-2.392-.705l-.171-.108-1.776.466.474-1.733-.119-.189c-.496-.788-.758-1.517-.758-2.479 0-2.618 2.13-4.748 4.748-4.748 2.618 0 4.748 2.13 4.748 4.748 0 2.619-2.13 4.749-4.748 4.749z"/></svg>
+              <span>Instant Chat on WhatsApp</span>
+            </a>
+
+            <div>
+              <button type="button" onclick="retakeQuiz()" 
+                class="text-[11px] text-white/50 hover:text-white transition-colors underline cursor-pointer">
+                Need to update your requirements? Retake Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Reset Quiz
+    window.retakeQuiz = function() {
+      try {
+        localStorage.removeItem('fs_quiz_completed');
+        localStorage.removeItem('fs_quiz_completed_time');
+      } catch (e) {}
+      isAlreadySubmitted = false;
+      userAnswers = {};
+      activeQuestionIndex = 0;
+      showingLeadForm = false;
+      showingThankYou = false;
+      const badge = document.getElementById('stepCounterBadge');
+      if (badge) {
+        badge.innerHTML = 'Question <span id="currentStepNum" class="text-white font-bold">1</span> of <span id="totalStepNum">9</span>';
+      }
+      renderStep('enter');
+    };
+  </script>
+</body>
+
+</html>

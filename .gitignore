@@ -1,0 +1,14 @@
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+dist/
+out/
+*.zip
+scratch/
+.env*
+vite.config.js.timestamp-*
+.DS_Store
+Thumbs.db
+oasis/
+oasis-landing-page/
