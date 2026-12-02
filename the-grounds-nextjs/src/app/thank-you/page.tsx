@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import ThankYouConversions from "@/components/ThankYouConversions";
+
+export const metadata: Metadata = {
+  title: "Thank You | The Grounds by Aldar — FS Advisory",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function ThankYouPage() {
   return (
     <main className="min-h-screen bg-[#111214] text-white flex items-center justify-center px-6 py-16">
+      <ThankYouConversions />
       <div className="max-w-lg w-full bg-[#1A1B1D] border border-[#CAA24B]/35 rounded-2xl p-8 sm:p-10 text-center shadow-2xl">
         <img
           src="/images/Logo-light.png"

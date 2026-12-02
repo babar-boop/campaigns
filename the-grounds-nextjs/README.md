@@ -1,0 +1,131 @@
+# The Grounds by Aldar — Landing Page (`the-grounds-nextjs`)
+
+Static Next.js marketing landing page (`the-grounds-by-aldar-nextjs`) for **The Grounds by Aldar** by FS Real Estate Advisory.
+
+> **Scope & Workflow:**
+> - Static frontend only (no local database or custom backend).
+> - Lead forms send submissions to external webhooks configured in `src/data/groundsData.ts` (`N8N_WEBHOOK_URL` and `WEBHOOK_URL`).
+> - All SEO, marketing, copy, media, and UI updates are kept inside `the-grounds-nextjs/`.
+> - Every update made from a prompt is logged in the **Changelog** section below.
+
+---
+
+## Running Locally
+
+```bash
+cd the-grounds-nextjs
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+Available scripts in `package.json`:
+- `npm run dev` — Start development server (`next dev`)
+- `npm run build` — Production build (`next build`)
+- `npm run start` — Start production server (`next start`)
+- `npm run lint` — Run ESLint (`next lint`)
+
+---
+
+## Key Project Files
+
+| File | Purpose |
+| :--- | :--- |
+| `src/lib/siteUrl.ts` | Dynamic domain/origin resolver (`NEXT_PUBLIC_SITE_URL` -> request headers -> Vercel URL -> `http://localhost:3000`) |
+| `src/lib/phoneUtils.ts` | Global country list (`libphonenumber-js/max`), geo-IP + timezone country auto-detection, dynamic placeholders, and per-country phone validation |
+| `src/app/layout.tsx` | Shared `<head>` tracking tags (Google Tag `AW-17236431031` + `G-4SHHP4WMGN`, Meta Pixel `4351367071769310`, Microsoft Clarity `zmr8xk6i29`, domain verification; GTM removed) and default SEO metadata |
+| `src/app/page.tsx` | Server entry exporting dynamic SEO `metadata` (title, description, `index, follow`, `googlebot`, dynamic `canonical`) and rendering `GroundsLandingClient` |
+| `src/components/GroundsLandingClient.tsx` | Main landing page interactive UI, hero, sections, mobile header/carousel, modals, and footer |
+| `src/app/sitemap.ts` | Dynamic `sitemap.xml` route (only `/` indexed, automatically uses active domain) |
+| `src/app/robots.ts` | Dynamic `robots.txt` route (`Allow: /`, `Disallow: /thank-you` & `/api/`, dynamic `Sitemap:` URL) |
+| `src/data/groundsData.ts` | Static content data (`UNIT_COUNTS_TABLE`, `SOLD_OUT_COMMUNITIES`, `RESALE_KPIS`, `PROJECT_SPECS`, `HOME_TYPES`, `FLOOR_PLAN_CARDS`, `INSIDE_HOME_TABS`, `DRIVE_TIMES`, `FAQS`) and webhook endpoints |
+| `src/components/PhoneInputWithCountry.tsx` | Searchable global flag dropdown phone input (`country-flag-icons` + `libphonenumber-js`) with geo auto-detection and dynamic country placeholders |
+| `src/components/PriorityQuizCard.tsx` | 3-step priority list quiz card with per-country phone validation and webhook lead submission (redirects to `/thank-you`) |
+| `src/components/ThankYouConversions.tsx` | Client conversion tracker firing Google Ads conversion and Meta Pixel `Lead` once on `/thank-you` |
+| `src/app/thank-you/page.tsx` | Post-submission thank-you page (`noindex, nofollow` + conversion trigger) |
+| `src/components/LegalPageLayout.tsx` | Shared layout wrapper for legal/policy pages |
+| `src/app/privacy-policy/page.tsx` | FS Real Estate Advisory Privacy Policy route (`/privacy-policy`) |
+| `src/app/terms-conditions/page.tsx` | FS Real Estate Advisory Terms & Conditions route (`/terms-conditions`) |
+| `src/app/cookies/page.tsx` | Cookies Policy route (`/cookies`) |
+| `src/app/globals.css` | Global styling, animations, carousel scrollbar hiding, and Tailwind configuration |
+
+---
+
+## Changelog
+
+### 2026-12-02 — Official Privacy/Terms Content & Landing Navbar on Legal Pages
+- **Privacy Policy (`src/app/privacy-policy/page.tsx`):** Replaced with the official 12-section Privacy Policy supplied by the team (FS Advisory for Real Estate L.L.C., DED License No: 1589638; GDPR/UAE PDPL/CCPA rights, marketing, data transfers, retention, etc.). Last updated: December 2026.
+- **Terms & Conditions (`src/app/terms-conditions/page.tsx`):** Replaced with the official 12-section Terms & Conditions supplied by the team (advisory-intermediary role, fees, no-advice disclaimer, acceptable use, liability, UAE/Dubai governing law, etc.).
+- **Same Navbar on Legal Pages (`src/components/LegalPageLayout.tsx`):** Privacy, Terms and Cookies pages now show the same navbar as the landing page (logo, `Aldar sell-outs / The project / Homes / Floor plans / Location / Pricing / FAQ`, and `JOIN THE PRIORITY LIST` CTA). Links point back to landing sections (`/#sellouts`, `/#faq`, etc.; CTA goes to `/#register`). On mobile only the logo and CTA button show, matching the landing mobile header.
+- **Files modified:** `src/app/privacy-policy/page.tsx`, `src/app/terms-conditions/page.tsx`, `src/components/LegalPageLayout.tsx`, `README.md`
+
+### 2026-12-02 — Mobile Header/Carousel Polish & Global Flag Phone Validation
+- **Mobile Header & Section 2 Carousel (`src/components/GroundsLandingClient.tsx`, `src/app/globals.css`):**
+  - Updated mobile header (`< md`) to display only the FS Real Estate Advisory logo and `JOIN THE PRIORITY LIST` CTA button (removed mobile hamburger menu; desktop navigation unchanged).
+  - Refined Section 2 (`Aldar in Dubai / Sell-Outs`) mobile horizontal swipeable carousel with hidden scrollbar (`.no-scrollbar`), `75vw` peeking cards, slide dot indicators, and mobile prev/next buttons.
+- **Global Flag Dropdown, Auto Geo-Detection & Per-Country Validation (`src/lib/phoneUtils.ts`, `src/components/PhoneInputWithCountry.tsx`):**
+  - Installed `libphonenumber-js` (`1.13.17`) and `country-flag-icons` (`1.6.20`).
+  - Built searchable global country dropdown (~240+ countries with 3:2 SVG flags via `country-flag-icons/3x2/flags.css`) and dynamic country-specific phone placeholders.
+  - Added automatic visitor country detection (`ipwho.is` -> `ipapi.co` -> timezone guess -> `AE` fallback) so every phone field defaults to the visitor's local country flag.
+  - Enabled strict per-country phone validation (`isValidPhoneNumber` via `libphonenumber-js/max`) and E.164 normalization across all 5 contact/phone fields: Hero Quiz Card, Bottom Early Access Quiz Card, Add-On 3 Document Request Form, Lead Modal, and Footer Subscribe Pill.
+- **Verification:** Ran `npx tsc --noEmit` and `npm run build` cleanly (0 errors).
+- **Files added:** `src/lib/phoneUtils.ts`
+- **Files modified:** `package.json`, `package-lock.json`, `src/app/globals.css`, `src/data/groundsData.ts`, `src/components/PhoneInputWithCountry.tsx`, `src/components/PriorityQuizCard.tsx`, `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-02 — Keyword-Adjusted SEO Copy, 3 Add-On Sections, Mobile Fixes & Price Unification
+- **Copy, Headings & Sitewide Price (`AED 2.65M`) Updates:**
+  - Updated Hero H1 & subtitle (`The Grounds by Aldar — Townhouses & Villas Next to Dubai Silicon Oasis`), Ticker bar, Sell-outs first line, The Project heading, The Homes heading/sub/card lines & CTAs, Floor Plans heading, Location heading/sub, Price & Payment heading/first line, and reworded 4 FAQ entries in `src/data/groundsData.ts`.
+  - Unified The Grounds starting price sitewide to `AED 2.65M` across Hero, Ticker, Sell-outs card, Project specs, Homes card, Price comparison tables, and `PriorityQuizCard.tsx` (preserving historical 2024 Athlon `AED 2.8M` figures).
+- **3 New Add-On Sections (`src/components/GroundsLandingClient.tsx`, `src/data/groundsData.ts`):**
+  - **ADD-ON 1 (after The Homes):** *Five Home Types — Sizes, Plots & Number of Homes* table (PDF Page 3 unit counts/sizes) with blurred prices and `Unlock` / `Unlock prices` triggers opening the Lead Modal.
+  - **ADD-ON 2 (after Price & Payment):** *What 5% Down Looks Like in Dirhams (Indicative)* visual 60/40 split + AED breakdown (`AED 132,500`, `AED 1,590,000`, `AED 1,060,000`) + `Get the Full Payment Schedule` CTA.
+  - **ADD-ON 3 (before FAQ):** *Get the Documents First — You Choose* (`Brochure | Floor Plans | Master Plan` toggle + inline form + WhatsApp microcopy).
+- **Developer & Mobile UI Fixes:**
+  - Created shared `src/components/PhoneInputWithCountry.tsx` and added country code selector to the Lead Modal (`GroundsLandingClient.tsx`) and `PriorityQuizCard.tsx`.
+  - Converted Sell-outs section cards into a horizontal swipeable snap carousel on mobile.
+  - Added sticky mobile bottom bar (`WhatsApp` + `Priority List →`) and adjusted floating WhatsApp/footer mobile bottom spacing.
+- **Intentionally Skipped (Reserved for Boss / Pending Assets):**
+  - Skipped `/api/crm` proxy route and lead/CRM webhook backend changes (per instruction).
+  - Left Sell-outs resale KPIs row untouched and DLD Permit QR as placeholder pending official assets.
+- **Verification:** Ran `npx tsc --noEmit` and `npm run build` cleanly (0 errors).
+- **Files added:** `src/components/PhoneInputWithCountry.tsx`
+- **Files modified:** `src/data/groundsData.ts`, `src/components/PriorityQuizCard.tsx`, `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-02 — Footer Legal Pages, Social Links & DLD Permit QR
+- **Legal Pages Created Inside `the-grounds-nextjs/`:**
+  - Added shared `src/components/LegalPageLayout.tsx`.
+  - Created `/privacy-policy` (`src/app/privacy-policy/page.tsx`) using FS Real Estate Advisory's official Privacy Policy content from the root `privacy-policy.html`.
+  - Created `/terms-conditions` (`src/app/terms-conditions/page.tsx`) using FS Real Estate Advisory's official Terms & Conditions content from the root `terms-conditions.html`.
+  - Created `/cookies` (`src/app/cookies/page.tsx`) with a Cookies Policy covering GA4, Microsoft Clarity, Google Tag, and Meta Pixel.
+- **Footer Updates (`src/components/GroundsLandingClient.tsx`):**
+  - Added `Privacy Policy`, `Terms & Conditions`, and `Cookies Policy` links in the footer navigation and bottom bar.
+  - Added official FS Real Estate Advisory social links (Facebook, Instagram, LinkedIn).
+  - Added a `DLD Permit QR` placeholder card (`Permit No: Pending DLD Permit`) ready for official DLD QR image and Trakheesi permit number replacement.
+- **Verification:** Ran `npx tsc --noEmit` and `npm run build` cleanly (all routes compiled, including `/privacy-policy`, `/terms-conditions`, `/cookies`).
+- **Files added:** `src/components/LegalPageLayout.tsx`, `src/app/privacy-policy/page.tsx`, `src/app/terms-conditions/page.tsx`, `src/app/cookies/page.tsx`
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-02 — SEO Metadata, Dynamic Sitemap/Robots/Canonical & Tracking Setup
+- **Dynamic Domain Configuration:** Added `src/lib/siteUrl.ts` (`getBaseUrl()`) so `canonical`, `sitemap.xml`, and `robots.txt` resolve to `http://localhost:3000` locally and automatically switch to the active live domain (`x-forwarded-host` / `host`, or optional `NEXT_PUBLIC_SITE_URL` / `SITE_URL` env override) on deployment without code edits.
+- **Meta Title, Description & Robots:**
+  - Updated landing page title (`The Grounds by Aldar — Townhouses & Villas for Sale in Dubai | FS Advisory`) and description (`...indicative from AED 2.65M...`).
+  - Added `robots: index, follow`, `googlebot: index, follow`, and dynamic `<link rel="canonical" ...>` on `/` (`src/app/page.tsx` + `src/components/GroundsLandingClient.tsx`).
+  - Added `robots: noindex, nofollow` on `/thank-you` (`src/app/thank-you/page.tsx`).
+- **Sitemap & Robots Routes:**
+  - Created `src/app/sitemap.ts` (includes `/` only; `/thank-you` excluded).
+  - Created `src/app/robots.ts` (`Allow: /`, `Disallow: /thank-you` and `/api/`, dynamic `Sitemap:` URL).
+- **Tracking & Analytics (`src/app/layout.tsx`, `PriorityQuizCard.tsx`, `ThankYouConversions.tsx`):**
+  - Removed Google Tag Manager (`GTM-NFKLGFNK`).
+  - Added Google Tag (`AW-17236431031` and `G-4SHHP4WMGN`), Meta Pixel (`4351367071769310`), and Microsoft Clarity (`zmr8xk6i29`) once in `<head>` (`src/app/layout.tsx`).
+  - Removed premature `fbq("track", "Lead")` from `src/components/PriorityQuizCard.tsx` so conversions do not fire on the landing page.
+  - Added `src/components/ThankYouConversions.tsx` on `/thank-you` to fire `gtag('event', 'conversion', { send_to: 'AW-17236431031/q1BZCODi7OYcELeh_JpA' })` and `fbq('track', 'Lead')` once upon redirect.
+- **Verification:** Ran `npm run build`, `npx tsc --noEmit`, and verified SSR outputs for `/`, `/thank-you`, `/sitemap.xml`, and `/robots.txt` for both localhost and simulated live domain (`https://campaigns.fsadvisory.ae`).
+- **Files added:** `src/lib/siteUrl.ts`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/components/GroundsLandingClient.tsx`, `src/components/ThankYouConversions.tsx`
+- **Files modified:** `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/PriorityQuizCard.tsx`, `src/app/thank-you/page.tsx`, `README.md`
+
+### 2026-12-02 — Initial Setup & Documentation
+- Cloned/pulled repository from `https://github.com/babar-boop/campaigns.git` (`main` branch).
+- Created `the-grounds-nextjs/README.md` to track all future SEO, marketing, and landing page updates after every prompt.
+- **Files added:** `the-grounds-nextjs/README.md`
+

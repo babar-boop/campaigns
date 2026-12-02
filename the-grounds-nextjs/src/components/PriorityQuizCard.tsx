@@ -2,21 +2,14 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import PhoneInputWithCountry from "@/components/PhoneInputWithCountry";
+import { validatePhoneForCountry, type CountryCode } from "@/lib/phoneUtils";
 import {
   N8N_AUTH_TOKEN,
   N8N_WEBHOOK_URL,
   WEBHOOK_TOKEN,
   WEBHOOK_URL,
 } from "@/data/groundsData";
-
-const COUNTRY_CODES = [
-  { label: "AE +971", code: "+971" },
-  { label: "SA +966", code: "+966" },
-  { label: "UK +44", code: "+44" },
-  { label: "IN +91", code: "+91" },
-  { label: "PK +92", code: "+92" },
-  { label: "US +1", code: "+1" },
-];
 
 export function dispatchLeadWebhooks(payload: Record<string, string>) {
   fetch(N8N_WEBHOOK_URL, {
@@ -59,7 +52,7 @@ export default function PriorityQuizCard({
   const [budget, setBudget] = useState("");
   const [purpose, setPurpose] = useState("");
   const [name, setName] = useState("");
-  const [dialCode, setDialCode] = useState("+971");
+  const [country, setCountry] = useState<CountryCode>("AE");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [statusMsg, setStatusMsg] = useState<{
@@ -74,9 +67,10 @@ export default function PriorityQuizCard({
       setStatusMsg({ text: "Please enter your full name.", type: "error" });
       return;
     }
-    if (!phone.trim() || phone.trim().length < 7) {
+    const phoneCheck = validatePhoneForCountry(phone, country);
+    if (!phoneCheck.valid) {
       setStatusMsg({
-        text: "Please enter a valid WhatsApp / mobile number.",
+        text: phoneCheck.error,
         type: "error",
       });
       return;
@@ -86,7 +80,7 @@ export default function PriorityQuizCard({
 
     dispatchLeadWebhooks({
       name: name.trim(),
-      phone: `${dialCode}${phone.trim().replace(/^0+/, "")}`,
+      phone: phoneCheck.e164,
       email: email.trim(),
       project: projectLabel,
       unit_type: homeType,
@@ -94,11 +88,6 @@ export default function PriorityQuizCard({
       purpose,
       source_url: typeof window !== "undefined" ? window.location.href : "",
     });
-
-    try {
-      const w = window as unknown as { fbq?: (a: string, b: string) => void };
-      if (typeof w.fbq === "function") w.fbq("track", "Lead");
-    } catch {}
 
     setTimeout(() => {
       router.push("/thank-you");
@@ -133,7 +122,7 @@ export default function PriorityQuizCard({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
             {[
-              ["3 BR Middle Townhouse", "Starting from AED 2.8M", false],
+              ["3 BR Middle Townhouse", "Starting from AED 2.65M", false],
               ["4 BR Corner Townhouse", "Corner plot, more space", false],
               ["3 BR Independent Villa", "Detached, own plot", false],
               ["4 BR Semi-Detached Villa", "Twin villa, one shared wall", false],
@@ -185,7 +174,7 @@ export default function PriorityQuizCard({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
             {[
-              ["AED 2.8M – 3.5M", "Entry townhouses"],
+              ["AED 2.65M – 3.5M", "Entry townhouses"],
               ["AED 3.5M – 5M", "Large townhouses, villas"],
               ["AED 5M – 8M", "Villas"],
               ["AED 8M +", "Premium plots"],
@@ -290,24 +279,12 @@ export default function PriorityQuizCard({
               className="w-full px-3.5 py-3 border-[1.5px] border-[#E2D9C5] rounded-[10px] text-[14px] text-[#141517] outline-none focus:border-[#CAA24B]"
             />
           </div>
-          <div className="mb-3 flex gap-2">
-            <select
-              value={dialCode}
-              onChange={(e) => setDialCode(e.target.value)}
-              className="px-2.5 py-3 border-[1.5px] border-[#E2D9C5] rounded-[10px] text-[13px] font-semibold text-[#141517] bg-[#F6F2E7] outline-none"
-            >
-              {COUNTRY_CODES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="WhatsApp / Mobile Number *"
-              className="flex-1 min-w-0 px-3.5 py-3 border-[1.5px] border-[#E2D9C5] rounded-[10px] text-[14px] text-[#141517] outline-none focus:border-[#CAA24B]"
+          <div className="mb-3">
+            <PhoneInputWithCountry
+              country={country}
+              onCountryChange={setCountry}
+              phone={phone}
+              onPhoneChange={setPhone}
             />
           </div>
           <div className="mb-3">

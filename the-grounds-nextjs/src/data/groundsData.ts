@@ -5,6 +5,44 @@ export const N8N_WEBHOOK_URL =
   "https://n8n.srv1625508.hstgr.cloud/webhook/979a4b97-a515-4ee0-96e3-5d0ddb475e99";
 export const N8N_AUTH_TOKEN = "fsa_n8n_secret_token_2026_x99a";
 
+export const UNIT_COUNTS_TABLE = [
+  {
+    home: "3-Bedroom Townhouse",
+    avgSize: "2,121 sq ft",
+    plot: "1,875 sq ft",
+    homes: "634",
+    blurredPrice: "AED 2.65M*",
+  },
+  {
+    home: "4-Bedroom Townhouse",
+    avgSize: "2,642 sq ft",
+    plot: "2,388 sq ft",
+    homes: "312",
+    blurredPrice: "AED 3.45M*",
+  },
+  {
+    home: "4-Bedroom Semi-Detached Villa",
+    avgSize: "3,232 sq ft",
+    plot: "2,571 sq ft",
+    homes: "96",
+    blurredPrice: "AED 4.10M*",
+  },
+  {
+    home: "3-Bedroom Independent Villa",
+    avgSize: "3,039 sq ft",
+    plot: "3,468 sq ft",
+    homes: "18",
+    blurredPrice: "AED 4.35M*",
+  },
+  {
+    home: "4-Bedroom Independent Villa",
+    avgSize: "3,553 sq ft",
+    plot: "3,981 sq ft",
+    homes: "21",
+    blurredPrice: "AED 5.10M*",
+  },
+];
+
 export const SOLD_OUT_COMMUNITIES = [
   {
     name: "Athlon",
@@ -98,7 +136,7 @@ export const PROJECT_SPECS: Array<{
   },
   {
     key: "STARTING PRICE",
-    val: "From AED 2.8M for 3 BR townhouses. Prices may rise at launch",
+    val: "From AED 2.65M for 3 BR townhouses. Prices may rise at launch",
     status: "EXPECTED",
   },
   { key: "PHASE 1", val: "About 1,800 homes", status: "EXPECTED" },
@@ -125,34 +163,37 @@ export const HOME_TYPES = [
     image: "/images/the-grounds/home-townhouse.jpg",
     refBadge: "Haven by Aldar",
     eyebrow: "TOWNHOUSES",
-    title: "3 BR middle · 4 BR corner",
+    title: "Townhouses for sale in Dubai (3–4BR)",
     desc: "Family townhouses on landscaped streets, with private gardens and covered parking.",
     priceLabel: "STARTING FROM",
-    price: "AED 2.8M",
-    priceNote: "Pre-launch guidance",
-    modalProject: "Townhouses (3 BR Middle / 4 BR Corner) — Floor Plans",
-  },
-  {
-    image: "/images/the-grounds/home-independent-villa.jpg",
-    refBadge: "Haven by Aldar",
-    eyebrow: "INDEPENDENT VILLAS",
-    title: "3 & 4 bedroom",
-    desc: "Detached villas on their own plots, with double-height living rooms opening to the garden.",
-    priceLabel: "PRICE",
-    price: "At launch",
-    priceNote: "Register to get it first",
-    modalProject: "Independent Villas (3 & 4 BR) — Floor Plans",
+    price: "From AED 2.65M",
+    priceNote: "Indicative, may change",
+    cta: "Get Townhouse Prices",
+    modalProject: "Townhouses (3 BR Middle / 4 BR Corner) — Prices & Floor Plans",
   },
   {
     image: "/images/the-grounds/home-semi-detached.jpg",
     refBadge: "Haven by Aldar",
     eyebrow: "SEMI-DETACHED VILLAS",
-    title: "4 bedroom",
+    title: "Aldar villas in Dubai — Semi-Detached (4BR)",
     desc: "Twin villas that share one wall, with villa-size rooms and a private garden.",
     priceLabel: "PRICE",
-    price: "At launch",
+    price: "Price at launch",
     priceNote: "Register to get it first",
-    modalProject: "Semi-Detached Villas (4 BR) — Floor Plans",
+    cta: "Register to Get It First",
+    modalProject: "Semi-Detached Villas (4 BR) — Priority List",
+  },
+  {
+    image: "/images/the-grounds/home-independent-villa.jpg",
+    refBadge: "Haven by Aldar",
+    eyebrow: "INDEPENDENT VILLAS",
+    title: "Villas for sale in Dubai — Independent (3–4BR)",
+    desc: "Detached villas on their own plots, with double-height living rooms opening to the garden.",
+    priceLabel: "PRICE",
+    price: "Price at launch",
+    priceNote: "Register to get it first",
+    cta: "Register to Get It First",
+    modalProject: "Independent Villas (3 & 4 BR) — Priority List",
   },
 ];
 
@@ -295,20 +336,20 @@ export const FAQS = [
     a: "Five low-rise residential types are confirmed: 3 BR middle townhouses, 4 BR corner townhouses, 3 BR independent villas, 4 BR semi-detached villas, and 4 BR independent villas.",
   },
   {
-    q: "What is the starting price?",
-    a: "Pre-launch guidance starts from AED 2.8 million for 3-bedroom townhouses. Official pricing for all unit types is released by Aldar on launch day.",
+    q: "What is The Grounds by Aldar price?",
+    a: "Indicative from AED 2.65M for a 3-bedroom townhouse, up to ~AED 5M for independent villas. Official prices at launch.",
   },
   {
-    q: "Where exactly is it?",
-    a: "Next to Dubai Silicon Oasis (DSO) on Dubai’s eastern growth corridor, with direct access to Al Ain Road (E66) and Emirates Road (E311), near the planned Dubai Metro Blue Line DSO station (expected 2029).",
+    q: "Where are these Aldar townhouses in Dubai located?",
+    a: "Next to Dubai Silicon Oasis and Academic City, East Dubai.",
   },
   {
-    q: "What will the payment plan be?",
-    a: "Aldar’s recent Dubai communities used construction-linked payment plans (such as 60/40 and 65/35). We share the expected payment plan with priority list members ahead of launch.",
+    q: "What is The Grounds by Aldar payment plan?",
+    a: "Indicative 5% down on a 60/40 plan, based on Aldar's recent Dubai launches. Confirmed at launch.",
   },
   {
-    q: "Can expats and overseas buyers buy?",
-    a: "Yes. The Grounds is a freehold community open to UAE residents and international buyers of all nationalities.",
+    q: "Can foreigners buy Aldar villas in Dubai?",
+    a: "Yes — freehold for all nationalities.",
   },
   {
     q: "Does it qualify for the Golden Visa?",
