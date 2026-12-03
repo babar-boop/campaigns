@@ -126,6 +126,20 @@ export function getPhonePlaceholder(code: CountryCode): string {
   return "Mobile number";
 }
 
+export function getMaxPhoneDigits(code: CountryCode, currentDigits = ""): number {
+  let baseLen = 10;
+  try {
+    const example = getExampleNumber(code, mobileExamples as Examples);
+    if (example?.nationalNumber) {
+      baseLen = example.nationalNumber.length;
+    }
+  } catch {
+    baseLen = 12;
+  }
+  const hasLeadingZero = currentDigits.startsWith("0");
+  return Math.min(15, Math.max(7, baseLen + (hasLeadingZero ? 1 : 0)));
+}
+
 export function validatePhoneForCountry(
   rawPhone: string,
   country: CountryCode

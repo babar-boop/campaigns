@@ -54,6 +54,15 @@ Available scripts in `package.json`:
 
 ## Changelog
 
+### 2026-12-03 — Standard Text Placeholder on All Phone Inputs
+- **Phone Input Placeholder (`src/components/PhoneInputWithCountry.tsx`):** Replaced the country-specific example number placeholder (e.g., `0301 2345678`) with the standard `"WhatsApp / Mobile Number *"` text placeholder across all forms.
+- **Files modified:** `src/components/PhoneInputWithCountry.tsx`, `README.md`
+
+### 2026-12-03 — Strict Digits-Only & Country-Based Length Validation on All Forms
+- **Country Max-Length Helper (`src/lib/phoneUtils.ts`):** Added `getMaxPhoneDigits(code, currentDigits)` using `libphonenumber-js/max` mobile examples so each country enforces its exact valid national digit cap (accounting for optional leading `0`).
+- **Global Digits-Only Phone Input (`src/components/PhoneInputWithCountry.tsx`):** Blocked non-digit keystrokes (`handleKeyDown`, `inputMode="numeric"`, `pattern="[0-9]*"`), stripped non-digits on change/paste (while still auto-detecting `+` prefixed international pastes), and capped length dynamically per selected country across all forms (`PropertyQuizClient`, `PriorityQuizCard`, Document Request, Footer, and Modal).
+- **Files modified:** `src/lib/phoneUtils.ts`, `src/components/PhoneInputWithCountry.tsx`, `README.md`
+
 ### 2026-12-03 — Mobile 3-Column Table for Athlon Launch Prices
 - **Athlon Launch Prices (`src/components/GroundsLandingClient.tsx`):** Updated the `md:hidden` mobile view of *What Aldar charged last time, home by home* to match the reference 3-column table (`HOME TYPE`, `SIZE FROM`, `LAUNCH PRICE FROM`) with `GET DETAILS` under each home type, fitting cleanly on mobile without overflow while keeping the 4-column desktop table unchanged.
 - **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`

@@ -7,7 +7,7 @@ import {
   ALL_COUNTRIES,
   detectUserCountry,
   getCountryOption,
-  getPhonePlaceholder,
+  getMaxPhoneDigits,
   getTimezoneCountryGuess,
   type CountryCode,
 } from "@/lib/phoneUtils";
@@ -89,7 +89,11 @@ export default function PhoneInputWithCountry({
   }, [open]);
 
   const selected = useMemo(() => getCountryOption(country), [country]);
-  const dynamicPlaceholder = placeholder || getPhonePlaceholder(country);
+  const dynamicPlaceholder = placeholder || "WhatsApp / Mobile Number *";
+  const maxDigits = useMemo(
+    () => getMaxPhoneDigits(country, phone),
+    [country, phone]
+  );
 
   const filteredCountries = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -105,18 +109,52 @@ export default function PhoneInputWithCountry({
   function handleSelectCountry(code: CountryCode) {
     userPickedRef.current = true;
     onCountryChange(code);
+    const cleanDigits = phone.replace(/\D/g, "");
+    const nextMax = getMaxPhoneDigits(code, cleanDigits);
+    if (cleanDigits.length > nextMax) {
+      onPhoneChange(cleanDigits.slice(0, nextMax));
+    }
     setOpen(false);
     setSearch("");
   }
 
   function handleInputChange(val: string) {
-    onPhoneChange(val);
-    if (val.trim().startsWith("+")) {
-      const parsed = parsePhoneNumberFromString(val.trim());
-      if (parsed?.country && parsed.country !== country) {
+    const trimmed = val.trim();
+    if (trimmed.startsWith("+")) {
+      const parsed = parsePhoneNumberFromString(trimmed);
+      if (parsed?.country) {
         userPickedRef.current = true;
         onCountryChange(parsed.country);
+        const nationalDigits = String(parsed.nationalNumber || "").replace(/\D/g, "");
+        const maxLen = getMaxPhoneDigits(parsed.country, nationalDigits);
+        onPhoneChange(nationalDigits.slice(0, maxLen));
+        return;
       }
+    }
+
+    const digitsOnly = val.replace(/\D/g, "");
+    const maxLen = getMaxPhoneDigits(country, digitsOnly);
+    onPhoneChange(digitsOnly.slice(0, maxLen));
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const allowedKeys = [
+      "Backspace",
+      "Delete",
+      "Tab",
+      "Escape",
+      "Enter",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown",
+      "Home",
+      "End",
+    ];
+    if (allowedKeys.includes(e.key)) return;
+    if (!/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
     }
   }
 
@@ -161,9 +199,12 @@ export default function PhoneInputWithCountry({
 
       <input
         type="tel"
-        inputMode="tel"
+        inputMode="numeric"
+        pattern="[0-9]*"
         autoComplete="tel-national"
+        maxLength={maxDigits}
         value={phone}
+        onKeyDown={handleKeyDown}
         onChange={(e) => handleInputChange(e.target.value)}
         placeholder={dynamicPlaceholder}
         className={inputCls}
