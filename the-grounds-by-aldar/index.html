@@ -4536,15 +4536,64 @@
         submitBtn.textContent = 'Submitting...';
       }
 
+      var projVal = projectInput ? projectInput.value : 'The Grounds by Aldar';
+      var unitVal = homeType ? homeType.value : '';
+      var budgetVal = budgetInput ? budgetInput.value : '';
+      var purposeVal = purposeInput ? purposeInput.value : '';
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var utmSource = urlParams.get('utm_source') || 'Google Ads';
+      var utmMedium = urlParams.get('utm_medium') || 'CPC';
+      var utmCampaign = urlParams.get('utm_campaign') || 'The Grounds by Aldar';
+      var utmTerm = urlParams.get('utm_term') || '';
+      var utmContent = urlParams.get('utm_content') || '';
+      var utmId = urlParams.get('utm_id') || '';
+
+      var reqParts = [];
+      if (unitVal) reqParts.push('Unit Type: ' + unitVal);
+      if (budgetVal) reqParts.push('Budget: ' + budgetVal);
+      if (purposeVal) reqParts.push('Purpose: ' + purposeVal);
+      if (projVal) reqParts.push('Project: ' + projVal);
+      if (form.id) reqParts.push('Form: ' + form.id);
+      var keyRequirement = reqParts.join(' | ');
+
       var payload = {
         name: name,
         phone: phone,
         email: email,
-        project: projectInput ? projectInput.value : 'The Grounds by Aldar',
-        unit_type: homeType ? homeType.value : '',
-        budget: budgetInput ? budgetInput.value : '',
-        purpose: purposeInput ? purposeInput.value : '',
-        source_url: window.location.href
+        lead_type: 'Paid',
+        type: 'Paid',
+        source: 'Google Ads',
+        sub_source: 'FS Advisory - Aldar',
+        utm_campaign: utmCampaign,
+        campaign_url: window.location.href,
+        project: projVal,
+        developer: 'Aldar Properties',
+        community: 'Next to Dubai Silicon Oasis (DSO), Dubai',
+        property_type: unitVal || 'Townhouse & Villa',
+        key_requirement: keyRequirement,
+        activity_description: 'Client submitted enquiry on The Grounds by Aldar (' + (form.id || 'form') + ').',
+        primaryPhone: phone,
+        subSource: 'FS Advisory - Aldar',
+        customerCity: 'Dubai',
+        customerCountry: 'UAE',
+        purpose: purposeVal || 'Investment',
+        enquiredFor: 'Buy',
+        propertyType: 'Residential',
+        projects: projVal,
+        enquiredProperties: projVal,
+        enquiredCommunity: 'Dubai Silicon Oasis (DSO)',
+        enquiredCity: 'Dubai',
+        enquiredCountry: 'UAE',
+        campaign: utmCampaign,
+        utmSource: utmSource,
+        utmMedium: utmMedium,
+        utmTerm: utmTerm,
+        utmContent: utmContent,
+        utmUrl: window.location.href,
+        utmId: utmId,
+        internalNotes: keyRequirement,
+        tags: ['Paid', 'Google Ads', 'FS Advisory - Aldar', 'The Grounds by Aldar']
       };
 
       sendWebhookPayload(payload);

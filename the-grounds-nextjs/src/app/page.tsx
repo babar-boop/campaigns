@@ -1,27 +1,18 @@
 import type { Metadata } from "next";
-import GroundsLandingClient from "@/components/GroundsLandingClient";
+import PropertyQuizClient from "@/components/PropertyQuizClient";
 import { getBaseUrl } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = await getBaseUrl();
-  const title =
-    "The Grounds by Aldar — Townhouses & Villas for Sale in Dubai | FS Advisory";
+  const title = "Dubai Property Finder | FS Real Estate Advisory";
   const description =
-    "The Grounds by Aldar — townhouses for sale in Dubai next to Dubai Silicon Oasis. 3–4 bedroom Aldar townhouses and villas, indicative from AED 2.65M. Join the priority list for prices, floor plans and payment details.";
+    "Find your ideal property in Dubai matched to your criteria in 30 seconds. Developer-direct prices with zero commission.";
 
   return {
     title,
     description,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-      },
-    },
     alternates: {
       canonical: `${baseUrl}/`,
     },
@@ -29,11 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: `${baseUrl}/`,
-      images: ["/images/the-grounds/hero-lagoon.jpg"],
+      images: ["/background.png"],
     },
   };
 }
 
-export default function GroundsByAldarPage() {
-  return <GroundsLandingClient />;
+export default function HomeQuizPage() {
+  return <PropertyQuizClient />;
 }

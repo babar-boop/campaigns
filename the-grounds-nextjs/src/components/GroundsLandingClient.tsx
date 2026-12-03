@@ -273,6 +273,7 @@ export default function GroundsByAldarPage() {
       phone: phoneCheck.e164,
       email: email.trim(),
       project,
+      form_name: project,
       source_url: typeof window !== "undefined" ? window.location.href : "",
     });
 
@@ -321,6 +322,8 @@ export default function GroundsByAldarPage() {
       name: "WhatsApp Broadcast Subscriber",
       phone: phoneCheck.e164,
       project: "The Grounds by Aldar — Footer Subscribe",
+      form_name: "Footer Subscribe",
+      extra_requirements: ["Subscription: WhatsApp Broadcast"],
       source_url: typeof window !== "undefined" ? window.location.href : "",
     });
     setFooterMsg({

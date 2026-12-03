@@ -92,13 +92,13 @@ export default defineConfig({
         rewrite: (path) => path.replace(/^\/geo/, '/')
       },
       '/api/crm': {
-        target: 'https://crm.coreunitysolutions.com',
+        target: 'https://crm.fsadvisory.ae',
         changeOrigin: true,
         secure: true,
         rewrite: (path) => path.replace(/^\/api\/crm/, '/api/webhooks/leads')
       },
       '/api': {
-        target: 'https://crm.coreunitysolutions.com',
+        target: 'https://crm.fsadvisory.ae',
         changeOrigin: true,
         secure: true,
       },
@@ -109,7 +109,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'https://crm.coreunitysolutions.com',
+        target: 'https://crm.fsadvisory.ae',
         changeOrigin: true,
         secure: true,
       },

@@ -11,7 +11,85 @@ import {
   WEBHOOK_URL,
 } from "@/data/groundsData";
 
-export function dispatchLeadWebhooks(payload: Record<string, string>) {
+export interface LeadWebhookInput {
+  name: string;
+  phone: string;
+  email?: string;
+  project?: string;
+  unit_type?: string;
+  budget?: string;
+  purpose?: string;
+  form_name?: string;
+  extra_requirements?: string[];
+  source_url?: string;
+}
+
+export function dispatchLeadWebhooks(input: LeadWebhookInput) {
+  const href =
+    input.source_url ||
+    (typeof window !== "undefined" ? window.location.href : "");
+  const params =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search)
+      : new URLSearchParams();
+
+  const utmSource = params.get("utm_source") || "Google Ads";
+  const utmMedium = params.get("utm_medium") || "CPC";
+  const utmCampaign = params.get("utm_campaign") || "The Grounds by Aldar";
+  const utmTerm = params.get("utm_term") || "";
+  const utmContent = params.get("utm_content") || "";
+  const utmId = params.get("utm_id") || "";
+
+  const reqParts: string[] = [];
+  if (input.unit_type) reqParts.push(`Unit Type: ${input.unit_type}`);
+  if (input.budget) reqParts.push(`Budget: ${input.budget}`);
+  if (input.purpose) reqParts.push(`Purpose: ${input.purpose}`);
+  if (input.project) reqParts.push(`Project: ${input.project}`);
+  if (input.extra_requirements?.length) {
+    reqParts.push(...input.extra_requirements.filter(Boolean));
+  }
+  if (input.form_name) reqParts.push(`Form: ${input.form_name}`);
+  const keyRequirement = reqParts.join(" | ");
+
+  const payload = {
+    name: input.name,
+    phone: input.phone,
+    email: input.email || "",
+    lead_type: "Paid",
+    type: "Paid",
+    source: "Google Ads",
+    sub_source: "FS Advisory - Aldar",
+    utm_campaign: utmCampaign,
+    campaign_url: href,
+    project: input.project || "The Grounds by Aldar",
+    developer: "Aldar Properties",
+    community: "Next to Dubai Silicon Oasis (DSO), Dubai",
+    property_type: input.unit_type || "Townhouse & Villa",
+    key_requirement: keyRequirement,
+    activity_description: `Client submitted enquiry (${input.form_name || "Priority List"}).`,
+    primaryPhone: input.phone,
+    subSource: "FS Advisory - Aldar",
+    customerCity: "Dubai",
+    customerCountry: "UAE",
+    purpose: input.purpose || "Investment",
+    enquiredFor: "Buy",
+    propertyType: "Residential",
+    projects: input.project || "The Grounds by Aldar",
+    enquiredProperties: input.project || "The Grounds by Aldar",
+    enquiredCommunity: "Dubai Silicon Oasis (DSO)",
+    enquiredCity: "Dubai",
+    enquiredCountry: "UAE",
+    campaign: utmCampaign,
+    utmSource,
+    utmMedium,
+    utmTerm,
+    utmContent,
+    utmUrl: href,
+    utmId,
+    internalNotes: keyRequirement,
+    tags: ["Paid", "Google Ads", "FS Advisory - Aldar", "The Grounds by Aldar"],
+  };
+
   fetch(N8N_WEBHOOK_URL, {
     method: "POST",
     mode: "cors",
@@ -29,6 +107,7 @@ export function dispatchLeadWebhooks(payload: Record<string, string>) {
     keepalive: true,
     headers: {
       "Content-Type": "application/json",
+      Accept: "application/json",
       Authorization: "Bearer " + WEBHOOK_TOKEN,
     },
     body: JSON.stringify(payload),
@@ -86,6 +165,7 @@ export default function PriorityQuizCard({
       unit_type: homeType,
       budget,
       purpose,
+      form_name: projectLabel,
       source_url: typeof window !== "undefined" ? window.location.href : "",
     });
 
