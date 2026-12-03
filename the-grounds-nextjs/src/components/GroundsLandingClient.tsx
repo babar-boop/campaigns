@@ -20,61 +20,128 @@ import {
   UNIT_COUNTS_TABLE,
 } from "@/data/groundsData";
 
-const INSIDE_THUMBS = [
-  {
-    src: "/images/the-grounds/inside-pool-terrace.jpg",
-    cap: "Haven villa with private pool terrace",
-  },
-  {
-    src: "/images/the-grounds/home-independent-villa.jpg",
-    cap: "Double-height living & garden facade",
-  },
-  {
-    src: "/images/the-grounds/inside-thumb-3.jpg",
-    cap: "Masterplan cluster aerial",
-  },
-];
-
 const GALLERY_GRID_ITEMS = [
   {
     src: "/images/the-grounds/gallery-wilds-lagoon.jpg",
     cap: "The Wilds by Aldar — Resort lagoon",
-    cls: "md:row-span-2 h-[240px] md:h-[454px]",
+    badge: "THE WILDS",
+    cls: "col-span-2 h-[230px] md:col-span-1 md:row-span-2 md:h-[454px]",
   },
   {
     src: "/images/the-grounds/gallery-athlon-kids.jpg",
     cap: "Athlon by Aldar — Family parks",
-    cls: "h-[220px]",
+    badge: "ATHLON",
+    cls: "h-[155px] md:h-[220px]",
   },
   {
     src: "/images/the-grounds/gallery-athlon-padel.jpg",
     cap: "Athlon by Aldar — Padel & sports courts",
-    cls: "h-[220px]",
+    badge: "ATHLON",
+    cls: "h-[155px] md:h-[220px]",
   },
   {
     src: "/images/the-grounds/gallery-haven-semi.jpg",
     cap: "Haven by Aldar — Semi-detached villas",
-    cls: "h-[220px]",
+    badge: "HAVEN",
+    cls: "h-[155px] md:h-[220px]",
   },
   {
     src: "/images/the-grounds/gallery-athlon-jog.jpg",
     cap: "Athlon by Aldar — Running tracks",
-    cls: "h-[220px]",
+    badge: "ATHLON",
+    cls: "h-[155px] md:h-[220px]",
   },
   {
     src: "/images/the-grounds/gallery-haven-pool.jpg",
     cap: "Haven by Aldar — Central clubhouse & pool",
-    cls: "h-[220px]",
+    badge: "HAVEN",
+    cls: "col-span-2 h-[200px] md:col-span-1 md:h-[220px]",
   },
   {
     src: "/images/the-grounds/gallery-wilds-park.jpg",
     cap: "The Wilds by Aldar — Green spine & pavilions",
-    cls: "h-[220px]",
+    badge: "THE WILDS",
+    cls: "h-[155px] md:h-[220px]",
   },
   {
     src: "/images/the-grounds/gallery-athlon-nature.jpg",
     cap: "Athlon by Aldar — Nature trails",
-    cls: "h-[220px]",
+    badge: "ATHLON",
+    cls: "h-[155px] md:h-[220px]",
+  },
+];
+
+const ATHLON_LAUNCH_GROUPS: Array<{
+  group: string;
+  rows: Array<[string, string, string, string]>;
+}> = [
+  {
+    group: "TOWNHOUSES",
+    rows: [
+      ["3 BR townhouse", "2,277 sq ft", "AED 1,230", "AED 2.8M"],
+      ["4 BR townhouse", "3,105 sq ft", "AED 1,159", "AED 3.6M"],
+    ],
+  },
+  {
+    group: "VILLAS",
+    rows: [
+      ["3 BR villa", "2,964 sq ft", "AED 1,316", "AED 3.9M"],
+      ["4 BR villa", "3,360 sq ft", "AED 1,369", "AED 4.6M"],
+      ["5 BR villa", "4,441 sq ft", "AED 1,351", "AED 6M"],
+      ["6 BR premium villa", "8,769 sq ft", "AED 1,756", "AED 15.4M"],
+    ],
+  },
+];
+
+const COMPARISON_ROWS: Array<{
+  community: string;
+  location: string;
+  developer: string;
+  homes: string;
+  from: string;
+  note: string;
+  handover: string;
+  highlight: boolean;
+}> = [
+  {
+    community: "The Grounds",
+    location: "Next to DSO",
+    developer: "Aldar & Dubai Holding",
+    homes: "Townhouses, villas",
+    from: "from AED 2.65M",
+    note: "starting, may change",
+    handover: "At launch",
+    highlight: true,
+  },
+  {
+    community: "Athlon",
+    location: "Dubailand",
+    developer: "Aldar & Dubai Holding",
+    homes: "Townhouses, villas",
+    from: "AED 2.8M",
+    note: "at launch",
+    handover: "Q2 2028",
+    highlight: false,
+  },
+  {
+    community: "The Acres",
+    location: "Dubailand",
+    developer: "Meraas",
+    homes: "Villas only",
+    from: "~AED 5.09M",
+    note: "",
+    handover: "~Q1 2028",
+    highlight: false,
+  },
+  {
+    community: "Sobha Elwood",
+    location: "Dubailand",
+    developer: "Sobha",
+    homes: "Villas only",
+    from: "~AED 7.9M",
+    note: "",
+    handover: "~Q4 2027",
+    highlight: false,
   },
 ];
 
@@ -577,17 +644,19 @@ export default function GroundsByAldarPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#E2D9C5] rounded-xl bg-white overflow-hidden">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-[#E2D9C5] rounded-xl bg-white overflow-hidden">
             {RESALE_KPIS.map((k, idx) => (
               <div
                 key={k.num}
-                className={`p-6 ${
+                className={`p-4 sm:p-6 ${
+                  idx % 2 === 0 ? "border-r border-[#E2D9C5]" : ""
+                } ${idx < 2 ? "border-b border-[#E2D9C5]" : ""} lg:border-b-0 ${
                   idx < RESALE_KPIS.length - 1
-                    ? "border-b lg:border-b-0 lg:border-r border-[#E2D9C5]"
-                    : ""
+                    ? "lg:border-r lg:border-[#E2D9C5]"
+                    : "lg:border-r-0"
                 }`}
               >
-                <div className="font-display text-[32px] font-extrabold text-[#111214] leading-none mb-2">
+                <div className="font-display text-[24px] sm:text-[32px] whitespace-nowrap font-extrabold text-[#111214] leading-none mb-2">
                   {k.num}
                 </div>
                 <p className="text-[12.5px] text-[#46453F] leading-snug">
@@ -681,11 +750,13 @@ export default function GroundsByAldarPage() {
 
             <div>
               <div className="bg-white border border-[#E2D9C5] rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(17,18,20,0.06)] mb-4">
-                <img
-                  src="/images/the-grounds/aerial-render.jpg"
-                  alt="Aerial render from Aldar's pre-launch creative"
-                  className="w-full h-[280px] object-cover"
-                />
+                <div className="overflow-hidden h-[200px] md:h-[280px]">
+                  <img
+                    src="/images/the-grounds/aerial-render.jpg"
+                    alt="Aerial render from Aldar's pre-launch creative"
+                    className="w-full h-full object-cover object-bottom md:object-center scale-[1.03] md:scale-100"
+                  />
+                </div>
                 <div className="p-4 text-[12.5px] text-[#6E6B62] leading-snug">
                   Aerial render from Aldar’s pre-launch creative: low-rise streets of townhouses and villas around green corridors.
                 </div>
@@ -796,8 +867,61 @@ export default function GroundsByAldarPage() {
             Five Home Types — Sizes, Plots &amp; Number of Homes
           </h2>
 
-          <div className="bg-white border border-[#E2D9C5] rounded-xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(17,18,20,0.06)] overflow-x-auto">
-            <table className="w-full border-collapse min-w-[600px]">
+          <div className="bg-white border border-[#E2D9C5] rounded-xl p-5 sm:p-7 shadow-[0_4px_20px_rgba(17,18,20,0.06)]">
+            <div className="md:hidden divide-y divide-[#E2D9C5]">
+              {UNIT_COUNTS_TABLE.map((row) => (
+                <div key={row.home} className="py-4 first:pt-1 last:pb-1">
+                  <div className="font-display text-[15.5px] font-bold text-[#141517] mb-2.5">
+                    {row.home}
+                  </div>
+                  <div className="space-y-2 text-[13.5px]">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[#6E6B62]">Average size</span>
+                      <span className="font-medium text-[#141517] tabular-nums">
+                        {row.avgSize}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[#6E6B62]">Plot</span>
+                      <span className="font-medium text-[#141517] tabular-nums">
+                        {row.plot}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[#6E6B62]">Homes</span>
+                      <span className="font-medium text-[#141517] tabular-nums">
+                        {row.homes}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 pt-0.5">
+                      <span className="text-[#6E6B62]">Price</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setModalProject(
+                            `The Grounds by Aldar — Unlock ${row.home} Price`
+                          )
+                        }
+                        aria-label={`Unlock ${row.home} price`}
+                        className="inline-flex items-center gap-1.5 cursor-pointer group"
+                      >
+                        <span aria-hidden="true" className="text-[12px]">
+                          &#128274;
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="blur-[4px] select-none font-bold text-[#141517] group-hover:opacity-80 transition-opacity"
+                        >
+                          {row.blurredPrice}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <table className="hidden md:table w-full border-collapse">
               <thead>
                 <tr className="text-left text-[10.5px] font-bold tracking-[0.08em] uppercase text-[#6E6B62] border-b border-[#E2D9C5]">
                   <th className="py-3 pr-4">Home</th>
@@ -885,6 +1009,7 @@ export default function GroundsByAldarPage() {
             {FLOOR_PLAN_CARDS.map((fp) => {
               const cur = fpState[fp.id];
               const [bua, plot] = fp.specs[cur.comm] ?? ["—", "—"];
+              const fpImage = fp.images[cur.comm]?.[cur.floor] ?? fp.image;
               return (
                 <div
                   key={fp.id}
@@ -944,15 +1069,15 @@ export default function GroundsByAldarPage() {
                   <div
                     onClick={() =>
                       setLightbox({
-                        src: fp.image,
+                        src: fpImage,
                         cap: `${fp.pill} — ${cur.comm} (${cur.floor} Floor)`,
                       })
                     }
                     className="relative rounded-[10px] overflow-hidden bg-[#ECEAE4] h-[310px] cursor-zoom-in mb-4 group"
                   >
                     <img
-                      src={fp.image}
-                      alt={`${fp.pill} Floor Plan`}
+                      src={fpImage}
+                      alt={`${fp.pill} — ${cur.comm} (${cur.floor} Floor) Plan`}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                     <span className="absolute top-3 left-3 bg-white/95 text-[#141517] text-[10.5px] font-extrabold tracking-[0.06em] px-2.5 py-1 rounded">
@@ -1028,7 +1153,10 @@ export default function GroundsByAldarPage() {
                 <button
                   key={tab}
                   type="button"
-                  onClick={() => setInsideTab(tab)}
+                  onClick={() => {
+                    setInsideTab(tab);
+                    setInsideThumbIdx(0);
+                  }}
                   className={`px-5 py-2 rounded-full border-[1.5px] border-[#111214] text-[13px] font-bold transition-all cursor-pointer ${
                     insideTab === tab
                       ? "bg-[#111214] text-white"
@@ -1044,19 +1172,19 @@ export default function GroundsByAldarPage() {
               <div
                 onClick={() =>
                   setLightbox({
-                    src: "/images/the-grounds/inside-floorplan-5br.jpg",
-                    cap: "5 BR Villa — Ground Floor Furnished Layout",
+                    src: activeInside.floorplanImage,
+                    cap: `${activeInside.title} — ${activeInside.sub}`,
                   })
                 }
                 className="relative rounded-xl overflow-hidden bg-[#E8E5DF] h-[420px] md:h-[560px] cursor-zoom-in border border-[#E2D9C5]"
               >
                 <img
-                  src="/images/the-grounds/inside-floorplan-5br.jpg"
-                  alt="Furnished ground floor layout"
+                  src={activeInside.floorplanImage}
+                  alt={`${activeInside.sub} floor plan`}
                   className="w-full h-full object-cover"
                 />
                 <span className="absolute top-3 left-3 bg-white/95 text-[#141517] text-[10.5px] font-extrabold tracking-[0.06em] px-2.5 py-1 rounded">
-                  GROUND FLOOR &middot; FURNISHED
+                  {activeInside.floorplanBadge}
                 </span>
                 <span className="absolute right-3 bottom-3 bg-[#111214] text-white text-[10px] font-bold tracking-[0.08em] px-3 py-1 rounded-full">
                   TAP TO ZOOM
@@ -1066,17 +1194,29 @@ export default function GroundsByAldarPage() {
               <div>
                 <div className="relative rounded-xl overflow-hidden h-[235px] mb-2.5">
                   <img
-                    src={INSIDE_THUMBS[insideThumbIdx].src}
-                    alt="Aldar villa exterior"
+                    src={
+                      (activeInside.thumbs[insideThumbIdx] ??
+                        activeInside.thumbs[0]
+                      ).src
+                    }
+                    alt={
+                      (activeInside.thumbs[insideThumbIdx] ??
+                        activeInside.thumbs[0]
+                      ).cap
+                    }
                     className="w-full h-full object-cover"
                   />
                   <span className="absolute left-3 bottom-3 bg-[#111214]/85 text-white text-[11.5px] font-semibold px-2.5 py-1 rounded">
-                    {INSIDE_THUMBS[insideThumbIdx].cap}
+                    {
+                      (activeInside.thumbs[insideThumbIdx] ??
+                        activeInside.thumbs[0]
+                      ).cap
+                    }
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mb-3.5">
-                  {INSIDE_THUMBS.map((t, idx) => (
+                  {activeInside.thumbs.map((t, idx) => (
                     <button
                       key={t.src}
                       type="button"
@@ -1273,7 +1413,7 @@ export default function GroundsByAldarPage() {
             Homes and streets from Haven, Athlon and The Wilds. Expect the same design quality in Aldar’s next community. Tap any photo to see it full size.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-[1.95fr_1fr_1fr] gap-3.5 mt-8">
+          <div className="grid grid-cols-2 md:grid-cols-[1.95fr_1fr_1fr] gap-3 md:gap-3.5 mt-8">
             {GALLERY_GRID_ITEMS.map((g) => (
               <div
                 key={g.src}
@@ -1285,31 +1425,39 @@ export default function GroundsByAldarPage() {
                   alt={g.cap}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
+                <span className="absolute bottom-2.5 left-2.5 bg-white text-[#141517] text-[10px] font-extrabold tracking-[0.08em] uppercase px-2.5 py-1 rounded-sm shadow-sm">
+                  {g.badge}
+                </span>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-3.5 mt-3 md:mt-3.5">
             {[
               {
                 src: "/images/the-grounds/gallery-athlon-bike.jpg",
                 cap: "Athlon by Aldar — Cycling tracks",
+                badge: "ATHLON",
               },
               {
                 src: "/images/the-grounds/gallery-haven-villa.jpg",
                 cap: "Haven by Aldar — Detached villas",
+                badge: "HAVEN",
               },
             ].map((g) => (
               <div
                 key={g.src}
                 onClick={() => setLightbox({ src: g.src, cap: g.cap })}
-                className="relative rounded-xl overflow-hidden cursor-zoom-in bg-[#E5E7EB] h-[230px] group"
+                className="relative rounded-xl overflow-hidden cursor-zoom-in bg-[#E5E7EB] h-[195px] md:h-[230px] group"
               >
                 <img
                   src={g.src}
                   alt={g.cap}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
+                <span className="absolute bottom-2.5 left-2.5 bg-white text-[#141517] text-[10px] font-extrabold tracking-[0.08em] uppercase px-2.5 py-1 rounded-sm shadow-sm">
+                  {g.badge}
+                </span>
               </div>
             ))}
           </div>
@@ -1413,14 +1561,78 @@ export default function GroundsByAldarPage() {
             Aldar&apos;s Dubai starting prices have risen every launch. The Grounds by Aldar payment plan is shared on WhatsApp at launch.
           </p>
 
-          <div className="bg-white border border-[#E2D9C5] rounded-xl p-7 mt-8 shadow-[0_4px_20px_rgba(17,18,20,0.06)] overflow-x-auto">
+          <div className="bg-white border border-[#E2D9C5] rounded-xl p-5 sm:p-7 mt-8 shadow-[0_4px_20px_rgba(17,18,20,0.06)]">
             <h3 className="text-[20px] font-extrabold mb-1 font-display">
               What Aldar charged last time, home by home
             </h3>
             <p className="text-[13px] text-[#46453F] mb-5">
               Launch prices at Athlon, Aldar’s most recent townhouse and villa release in Dubai (May 2024). Expect the new launch to be priced against these.
             </p>
-            <table className="w-full border-collapse min-w-[540px]">
+
+            {/* Mobile 3-column table matching reference (hides PRICE / SQ FT on mobile so all 3 columns fit cleanly) */}
+            <table className="md:hidden w-full border-collapse">
+              <thead>
+                <tr className="text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#6E6B62] border-b border-[#E2D9C5]">
+                  <th className="py-2.5 text-left align-bottom">HOME TYPE</th>
+                  <th className="py-2.5 text-right align-bottom leading-tight">
+                    SIZE
+                    <br />
+                    FROM
+                  </th>
+                  <th className="py-2.5 text-right align-bottom leading-tight">
+                    LAUNCH PRICE
+                    <br />
+                    FROM
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {ATHLON_LAUNCH_GROUPS.map((g) => (
+                  <React.Fragment key={g.group}>
+                    <tr>
+                      <td
+                        colSpan={3}
+                        className="pt-4 pb-2 text-[10px] font-extrabold tracking-[0.1em] uppercase text-[#CAA24B]"
+                      >
+                        {g.group}
+                      </td>
+                    </tr>
+                    {g.rows.map(([type, size, , price]) => (
+                      <tr
+                        key={type}
+                        className="border-b border-[#E2D9C5] text-[13px]"
+                      >
+                        <td className="py-3 pr-2 align-middle">
+                          <strong className="block text-[#141517] font-display text-[13.5px] leading-snug">
+                            {type}
+                          </strong>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setModalProject(
+                                `${type} — Price & Layout Details`
+                              )
+                            }
+                            className="text-[10px] font-bold tracking-[0.06em] uppercase text-[#111214] underline mt-0.5 inline-block cursor-pointer"
+                          >
+                            GET DETAILS
+                          </button>
+                        </td>
+                        <td className="py-3 px-1.5 text-right text-[12.5px] text-[#46453F] whitespace-nowrap align-middle">
+                          {size}
+                        </td>
+                        <td className="py-3 pl-2 text-right font-display text-[14.5px] font-extrabold text-[#111214] whitespace-nowrap align-middle">
+                          {price}
+                        </td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Desktop table */}
+            <table className="hidden md:table w-full border-collapse">
               <thead>
                 <tr className="text-left text-[10px] font-bold tracking-[0.08em] uppercase text-[#6E6B62] border-b border-[#E2D9C5]">
                   <th className="py-2.5">HOME TYPE</th>
@@ -1430,67 +1642,39 @@ export default function GroundsByAldarPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td colSpan={4} className="text-[10.5px] font-extrabold tracking-[0.1em] uppercase text-[#CAA24B] pt-4 pb-1.5">
-                    TOWNHOUSES
-                  </td>
-                </tr>
-                {[
-                  ["3 BR townhouse", "2,277 sq ft", "AED 1,230", "AED 2.8M"],
-                  ["4 BR townhouse", "3,105 sq ft", "AED 1,159", "AED 3.6M"],
-                ].map(([type, size, psf, price]) => (
-                  <tr key={type} className="border-b border-[#E2D9C5] text-[14px]">
-                    <td className="py-3.5">
-                      <strong>{type}</strong>
-                      <br />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setModalProject(`${type} — Price & Layout Details`)
-                        }
-                        className="text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#111214] underline mt-0.5 cursor-pointer"
+                {ATHLON_LAUNCH_GROUPS.map((g) => (
+                  <React.Fragment key={g.group}>
+                    <tr>
+                      <td
+                        colSpan={4}
+                        className="text-[10.5px] font-extrabold tracking-[0.1em] uppercase text-[#CAA24B] pt-4 pb-1.5"
                       >
-                        GET DETAILS
-                      </button>
-                    </td>
-                    <td className="py-3.5">{size}</td>
-                    <td className="py-3.5">{psf}</td>
-                    <td className="py-3.5 text-right font-display text-[16.5px] font-extrabold text-[#111214]">
-                      {price}
-                    </td>
-                  </tr>
-                ))}
-                <tr>
-                  <td colSpan={4} className="text-[10.5px] font-extrabold tracking-[0.1em] uppercase text-[#CAA24B] pt-4 pb-1.5">
-                    VILLAS
-                  </td>
-                </tr>
-                {[
-                  ["3 BR villa", "2,964 sq ft", "AED 1,316", "AED 3.9M"],
-                  ["4 BR villa", "3,360 sq ft", "AED 1,369", "AED 4.6M"],
-                  ["5 BR villa", "4,441 sq ft", "AED 1,351", "AED 6M"],
-                  ["6 BR premium villa", "8,769 sq ft", "AED 1,756", "AED 15.4M"],
-                ].map(([type, size, psf, price]) => (
-                  <tr key={type} className="border-b border-[#E2D9C5] text-[14px]">
-                    <td className="py-3.5">
-                      <strong>{type}</strong>
-                      <br />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setModalProject(`${type} — Price & Layout Details`)
-                        }
-                        className="text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#111214] underline mt-0.5 cursor-pointer"
-                      >
-                        GET DETAILS
-                      </button>
-                    </td>
-                    <td className="py-3.5">{size}</td>
-                    <td className="py-3.5">{psf}</td>
-                    <td className="py-3.5 text-right font-display text-[16.5px] font-extrabold text-[#111214]">
-                      {price}
-                    </td>
-                  </tr>
+                        {g.group}
+                      </td>
+                    </tr>
+                    {g.rows.map(([type, size, psf, price]) => (
+                      <tr key={type} className="border-b border-[#E2D9C5] text-[14px]">
+                        <td className="py-3.5">
+                          <strong>{type}</strong>
+                          <br />
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setModalProject(`${type} — Price & Layout Details`)
+                            }
+                            className="text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#111214] underline mt-0.5 cursor-pointer"
+                          >
+                            GET DETAILS
+                          </button>
+                        </td>
+                        <td className="py-3.5">{size}</td>
+                        <td className="py-3.5">{psf}</td>
+                        <td className="py-3.5 text-right font-display text-[16.5px] font-extrabold text-[#111214]">
+                          {price}
+                        </td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
                 ))}
               </tbody>
             </table>
@@ -1730,8 +1914,43 @@ export default function GroundsByAldarPage() {
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-7 mt-8 items-start">
-            <div className="bg-white border border-[#E2D9C5] rounded-xl p-5.5 overflow-x-auto">
-              <table className="w-full border-collapse min-w-[540px]">
+            <div className="bg-white border border-[#E2D9C5] rounded-xl p-5 sm:p-5.5">
+              <div className="md:hidden divide-y divide-[#E2D9C5]">
+                {COMPARISON_ROWS.map((r) => (
+                  <div
+                    key={r.community}
+                    className={`py-3.5 ${
+                      r.highlight
+                        ? "bg-[#F6F2E7] px-3 rounded-lg border-l-[3px] border-l-[#CAA24B]"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2 mb-1">
+                      <div>
+                        <strong className="text-[15px] text-[#141517]">
+                          {r.community}
+                        </strong>{" "}
+                        <span className="text-[11.5px] text-[#6E6B62]">
+                          ({r.location})
+                        </span>
+                      </div>
+                      <span className="font-display text-[15.5px] font-extrabold text-[#111214] shrink-0">
+                        {r.from}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] text-[#46453F]">
+                      <span>
+                        {r.developer} &middot; {r.homes}
+                      </span>
+                      <span className="text-[#6E6B62]">
+                        Handover: {r.handover}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <table className="hidden md:table w-full border-collapse">
                 <thead>
                   <tr className="text-left text-[10px] font-bold tracking-[0.08em] uppercase text-[#6E6B62] border-b border-[#E2D9C5]">
                     <th className="py-2.5">COMMUNITY</th>
@@ -1742,39 +1961,40 @@ export default function GroundsByAldarPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    ["The Grounds", "Next to DSO", "Aldar & Dubai Holding", "Townhouses, villas", "from AED 2.65M", "starting, may change", "At launch", true],
-                    ["Athlon", "Dubailand", "Aldar & Dubai Holding", "Townhouses, villas", "AED 2.8M", "at launch", "Q2 2028", false],
-                    ["The Acres", "Dubailand", "Meraas", "Villas only", "~AED 5.09M", "", "~Q1 2028", false],
-                    ["Sobha Elwood", "Dubailand", "Sobha", "Villas only", "~AED 7.9M", "", "~Q4 2027", false],
-                  ].map(([c, loc, dev, hm, pr, note, ho, hl]) => (
+                  {COMPARISON_ROWS.map((r) => (
                     <tr
-                      key={String(c)}
+                      key={r.community}
                       className={
-                        hl
+                        r.highlight
                           ? "bg-[#F6F2E7] border-l-[3px] border-l-[#CAA24B]"
                           : "border-b border-[#E2D9C5]"
                       }
                     >
-                      <td className={`py-3.5 ${hl ? "pl-2.5" : ""}`}>
-                        <strong>{c}</strong>
+                      <td className={`py-3.5 ${r.highlight ? "pl-2.5" : ""}`}>
+                        <strong>{r.community}</strong>
                         <br />
-                        <span className="text-[11.5px] text-[#6E6B62]">{loc}</span>
+                        <span className="text-[11.5px] text-[#6E6B62]">
+                          {r.location}
+                        </span>
                       </td>
-                      <td className="py-3.5 text-[14px]">{dev}</td>
-                      <td className="py-3.5 text-[14px]">{hm}</td>
+                      <td className="py-3.5 text-[14px]">{r.developer}</td>
+                      <td className="py-3.5 text-[14px]">{r.homes}</td>
                       <td className="py-3.5">
                         <span className="font-display text-[16.5px] font-extrabold text-[#111214]">
-                          {pr}
+                          {r.from}
                         </span>
-                        {note ? (
+                        {r.note ? (
                           <>
                             <br />
-                            <span className="text-[11px] text-[#6E6B62]">{note}</span>
+                            <span className="text-[11px] text-[#6E6B62]">
+                              {r.note}
+                            </span>
                           </>
                         ) : null}
                       </td>
-                      <td className="py-3.5 text-right text-[14px]">{ho}</td>
+                      <td className="py-3.5 text-right text-[14px]">
+                        {r.handover}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -1850,11 +2070,11 @@ export default function GroundsByAldarPage() {
               ].map(([num, label], idx) => (
                 <div
                   key={label}
-                  className={`p-6 ${idx % 2 === 0 ? "border-r border-[#E2D9C5]" : ""} ${
+                  className={`p-4 sm:p-6 ${idx % 2 === 0 ? "border-r border-[#E2D9C5]" : ""} ${
                     idx < 2 ? "border-b border-[#E2D9C5]" : ""
                   }`}
                 >
-                  <strong className="block font-display text-[32px] font-extrabold text-[#111214] mb-1">
+                  <strong className="block font-display text-[24px] sm:text-[32px] whitespace-nowrap font-extrabold text-[#111214] mb-1">
                     {num}
                   </strong>
                   <span className="text-[12.5px] text-[#6E6B62]">{label}</span>
@@ -2301,42 +2521,13 @@ export default function GroundsByAldarPage() {
           </div>
 
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center py-6 gap-6">
-            <div className="flex items-center gap-5 flex-wrap">
-              <a href="#top" aria-label="FS Real Estate Advisory">
-                <img
-                  src="/images/Logo-light.png"
-                  alt="FS Real Estate Advisory"
-                  className="h-14 w-auto object-contain"
-                />
-              </a>
-
-              {/* DLD Permit QR Placeholder Card (replace SVG/permit text once official DLD QR is provided) */}
-              <div className="flex items-center gap-3 bg-[#141519] border border-[#CAA24B]/30 rounded-xl px-3.5 py-2.5">
-                <div
-                  className="w-13 h-13 bg-white rounded-lg p-1.5 flex items-center justify-center shrink-0"
-                  aria-label="DLD Permit QR"
-                >
-                  <svg
-                    viewBox="0 0 36 36"
-                    className="w-full h-full text-[#111214]"
-                    fill="currentColor"
-                  >
-                    <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h3v3h-3v-3zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm5 2h3v3h-3v-3zm-5 4h3v3h-3v-3zm4 0h3v3h-3v-3zm4 4h3v3h-3v-3zm-8 0h3v3h-3v-3zm12-4h3v3h-3v-3zm0-4h3v3h-3v-3z" />
-                  </svg>
-                </div>
-                <div className="text-[11.5px] leading-snug">
-                  <span className="block font-bold tracking-[0.08em] uppercase text-[#CAA24B]">
-                    DLD Permit QR
-                  </span>
-                  <span className="block text-white/80">
-                    Permit No: Pending DLD Permit
-                  </span>
-                  <span className="block text-white/50 text-[10.5px]">
-                    FS Real Estate Advisory
-                  </span>
-                </div>
-              </div>
-            </div>
+            <a href="#top" aria-label="FS Real Estate Advisory">
+              <img
+                src="/images/Logo-light.png"
+                alt="FS Real Estate Advisory"
+                className="h-14 w-auto object-contain"
+              />
+            </a>
 
             <div className="flex flex-col md:items-end gap-2 text-[13px] text-white/65">
               <div>&copy; 2026 FS Real Estate Advisory. All Rights Reserved.</div>

@@ -54,6 +54,52 @@ Available scripts in `package.json`:
 
 ## Changelog
 
+### 2026-12-03 — Mobile 3-Column Table for Athlon Launch Prices
+- **Athlon Launch Prices (`src/components/GroundsLandingClient.tsx`):** Updated the `md:hidden` mobile view of *What Aldar charged last time, home by home* to match the reference 3-column table (`HOME TYPE`, `SIZE FROM`, `LAUNCH PRICE FROM`) with `GET DETAILS` under each home type, fitting cleanly on mobile without overflow while keeping the 4-column desktop table unchanged.
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Mobile 2x2 Grid for Athlon Resale KPIs
+- **Resale KPI Grid (`src/components/GroundsLandingClient.tsx`):** Updated the *After the sell-out: how Athlon homes are holding up* KPI container to render as a 2-column, 2-row (`grid-cols-2`) grid on mobile with `p-4 sm:p-6` and `text-[24px] sm:text-[32px] whitespace-nowrap` so `AED 4.3M` fits cleanly on one line, while keeping the 4-column desktop layout unchanged.
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Mobile Unit Counts Card Styling Match
+- **Unit Counts Mobile Cards (`src/components/GroundsLandingClient.tsx`):** Restyled the `md:hidden` mobile cards for *Five Home Types — Sizes, Plots & Number of Homes* into the clean vertical key-value row layout (`Average size`, `Plot`, `Homes`, `Price` with clickable lock + blurred price) matching the reference structure while preserving the site's fonts and color theme.
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Single-Line Mobile KPI (`AED 2.3B`)
+- **Partner Expertise KPI Grid (`src/components/GroundsLandingClient.tsx`):** Adjusted mobile cell padding (`p-4 sm:p-6`) and KPI font sizing (`text-[24px] sm:text-[32px] whitespace-nowrap`) so `AED 2.3B` stays on a single line on mobile screens.
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Mobile Gallery Full-Width Bottom Cards & Community Badges
+- **Gallery Layout & Labels (`src/components/GroundsLandingClient.tsx`):** Updated the bottom two gallery cards (`gallery-athlon-bike.jpg` and `gallery-haven-villa.jpg`) to stack full-width (`grid-cols-1 md:grid-cols-2`, `h-[195px] md:h-[230px]`) on mobile, and added the white bottom-left community badges (`THE WILDS`, `ATHLON`, `HAVEN`) across all gallery photos to match the `7dre.com` reference.
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Floor Plans Ground/First & Community Image Switching
+- **Floor Plan Assets (`public/images/the-grounds/floorplans/`):** Added separate Ground (`_g.webp`) and First (`_f.webp`) floor plan images for each home type and community (`Haven`, `Athlon`, `The Wilds`) matching the reference layout.
+- **Dynamic Floor Plan Switching (`src/data/groundsData.ts`, `src/components/GroundsLandingClient.tsx`):** Updated `FLOOR_PLAN_CARDS` with per-community and per-floor (`Ground` / `First`) image mappings so toggling either `Haven | Athlon | The Wilds` or `Ground | First` updates the floor plan image, badge, and lightbox preview.
+- **Files modified:** `src/data/groundsData.ts`, `src/components/GroundsLandingClient.tsx`, `public/images/the-grounds/floorplans/*`, `README.md`
+
+### 2026-12-03 — Mobile Aerial Render Image Top-Space Fix
+- **Aerial Render Mobile Crop (`src/components/GroundsLandingClient.tsx`):** Wrapped `aerial-render.jpg` in an `overflow-hidden h-[200px] md:h-[280px]` container with `object-bottom md:object-center scale-[1.03] md:scale-100` so the blank top strip baked into the image is cropped out cleanly on mobile while keeping desktop unchanged.
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Inside an Aldar Home Community Tabs Visual Sync
+- **Dynamic Floor Plan & Gallery per Tab (`src/data/groundsData.ts`, `src/components/GroundsLandingClient.tsx`):** Updated `INSIDE_HOME_TABS` (`Haven`, `Athlon`, `The Wilds`) so switching tabs now updates the main floor plan image, top-left badge (`HAVEN · 5 BR GROUND FLOOR · FURNISHED`, `ATHLON · 4 BR VILLA LAYOUT`, `THE WILDS · 4 BR NATURE VILLA`), lightbox zoom preview, exterior photo, and 3 community thumbnails (in addition to the specs card below).
+- **Files modified:** `src/data/groundsData.ts`, `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Mobile Gallery Grid Layout
+- **Gallery Mobile Responsive Grid (`src/components/GroundsLandingClient.tsx`):** Updated the Gallery section on mobile (`< md`) so row 1 displays a full-width featured image (`col-span-2`), followed by 2-column paired image rows (`grid-cols-2`), with `gallery-haven-pool.jpg` also spanning full width before the final 2-column rows to avoid orphan slots and match the mobile reference layout (desktop layout unchanged).
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
+### 2026-12-03 — Mobile Table Responsive Fix & DLD Permit QR Removal
+- **Removed DLD Permit QR (`src/components/GroundsLandingClient.tsx`):** Removed the placeholder `DLD Permit QR` card from the footer per boss feedback.
+- **Mobile Responsive Tables (`src/components/GroundsLandingClient.tsx`):** Replaced wide `min-w-[540px]` / `min-w-[600px]` horizontal-overflow tables on mobile (`< md`) with clean stacked mobile card layouts (sharing `ATHLON_LAUNCH_GROUPS`, `UNIT_COUNTS_TABLE`, and `COMPARISON_ROWS`) for:
+  - *What Aldar charged last time, home by home* (all 4 columns + `GET DETAILS` now fit cleanly inside mobile viewport)
+  - *Five Home Types — Sizes, Plots & Number of Homes* (ADD-ON 1)
+  - *Aldar against the other big villa launches* (*How It Compares*)
+- **Verification:** Ran `npx tsc --noEmit` and `npm run build` cleanly (0 errors).
+- **Files modified:** `src/components/GroundsLandingClient.tsx`, `README.md`
+
 ### 2026-12-02 — Official Privacy/Terms Content & Landing Navbar on Legal Pages
 - **Privacy Policy (`src/app/privacy-policy/page.tsx`):** Replaced with the official 12-section Privacy Policy supplied by the team (FS Advisory for Real Estate L.L.C., DED License No: 1589638; GDPR/UAE PDPL/CCPA rights, marketing, data transfers, retention, etc.). Last updated: December 2026.
 - **Terms & Conditions (`src/app/terms-conditions/page.tsx`):** Replaced with the official 12-section Terms & Conditions supplied by the team (advisory-intermediary role, fees, no-advice disclaimer, acceptable use, liability, UAE/Dubai governing law, etc.).

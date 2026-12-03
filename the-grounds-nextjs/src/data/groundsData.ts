@@ -203,7 +203,17 @@ export const FLOOR_PLAN_CARDS = [
     pill: "3 BR MIDDLE TOWNHOUSE",
     sub: "Townhouse · middle of the row",
     communities: ["Haven", "Athlon"],
-    image: "/images/the-grounds/fp-3br-middle.jpg",
+    image: "/images/the-grounds/floorplans/fp_haven_3bm_g.webp",
+    images: {
+      Haven: {
+        Ground: "/images/the-grounds/floorplans/fp_haven_3bm_g.webp",
+        First: "/images/the-grounds/floorplans/fp_haven_3bm_f.webp",
+      },
+      Athlon: {
+        Ground: "/images/the-grounds/floorplans/fp_athlon_3bm_g.webp",
+        First: "/images/the-grounds/floorplans/fp_athlon_3bm_f.webp",
+      },
+    } as Record<string, { Ground: string; First: string }>,
     beds: "3",
     specs: {
       Haven: ["2,281 sq ft", "1,808 sq ft"],
@@ -218,7 +228,17 @@ export const FLOOR_PLAN_CARDS = [
     pill: "4 BR CORNER TOWNHOUSE",
     sub: "Townhouse · end of the row",
     communities: ["Haven", "Athlon"],
-    image: "/images/the-grounds/fp-4br-corner.jpg",
+    image: "/images/the-grounds/floorplans/fp_haven_4bc_g.webp",
+    images: {
+      Haven: {
+        Ground: "/images/the-grounds/floorplans/fp_haven_4bc_g.webp",
+        First: "/images/the-grounds/floorplans/fp_haven_4bc_f.webp",
+      },
+      Athlon: {
+        Ground: "/images/the-grounds/floorplans/fp_athlon_4bc_g.webp",
+        First: "/images/the-grounds/floorplans/fp_athlon_4bc_f.webp",
+      },
+    } as Record<string, { Ground: string; First: string }>,
     beds: "4",
     specs: {
       Haven: ["3,105 sq ft", "2,809 sq ft"],
@@ -233,7 +253,21 @@ export const FLOOR_PLAN_CARDS = [
     pill: "3 BR INDEPENDENT VILLA",
     sub: "Villa · detached, on its own plot",
     communities: ["Haven", "Athlon", "The Wilds"],
-    image: "/images/the-grounds/fp-3br-villa.jpg",
+    image: "/images/the-grounds/floorplans/fp_haven_3bv_g.webp",
+    images: {
+      Haven: {
+        Ground: "/images/the-grounds/floorplans/fp_haven_3bv_g.webp",
+        First: "/images/the-grounds/floorplans/fp_haven_3bv_f.webp",
+      },
+      Athlon: {
+        Ground: "/images/the-grounds/floorplans/fp_athlon_3bv_g.webp",
+        First: "/images/the-grounds/floorplans/fp_athlon_3bv_f.webp",
+      },
+      "The Wilds": {
+        Ground: "/images/the-grounds/floorplans/fp_wilds_3bv_g.webp",
+        First: "/images/the-grounds/floorplans/fp_wilds_3bv_f.webp",
+      },
+    } as Record<string, { Ground: string; First: string }>,
     beds: "3",
     specs: {
       Haven: ["2,959 sq ft", "3,584 sq ft"],
@@ -249,7 +283,21 @@ export const FLOOR_PLAN_CARDS = [
     pill: "4 BR INDEPENDENT VILLA",
     sub: "Villa · detached, on its own plot",
     communities: ["Haven", "Athlon", "The Wilds"],
-    image: "/images/the-grounds/fp-4br-villa.jpg",
+    image: "/images/the-grounds/floorplans/fp_haven_4bv_g.webp",
+    images: {
+      Haven: {
+        Ground: "/images/the-grounds/floorplans/fp_haven_4bv_g.webp",
+        First: "/images/the-grounds/floorplans/fp_haven_4bv_f.webp",
+      },
+      Athlon: {
+        Ground: "/images/the-grounds/floorplans/fp_athlon_4bv_g.webp",
+        First: "/images/the-grounds/floorplans/fp_athlon_4bv_f.webp",
+      },
+      "The Wilds": {
+        Ground: "/images/the-grounds/floorplans/fp_wilds_4bv_g.webp",
+        First: "/images/the-grounds/floorplans/fp_wilds_4bv_f.webp",
+      },
+    } as Record<string, { Ground: string; First: string }>,
     beds: "4",
     specs: {
       Haven: ["3,341 sq ft", "4,155 sq ft"],
@@ -273,6 +321,9 @@ export const INSIDE_HOME_TABS: Record<
     down: string;
     plan: string;
     note: string;
+    floorplanImage: string;
+    floorplanBadge: string;
+    thumbs: Array<{ src: string; cap: string }>;
   }
 > = {
   Haven: {
@@ -284,6 +335,22 @@ export const INSIDE_HOME_TABS: Record<
     down: "5%",
     plan: "60/40",
     note: "Serenity has 153 homes: 116 standard villas and 37 premium villas, from 3 to 5 bedrooms.",
+    floorplanImage: "/images/the-grounds/inside-floorplan-5br.jpg",
+    floorplanBadge: "HAVEN · 5 BR GROUND FLOOR · FURNISHED",
+    thumbs: [
+      {
+        src: "/images/the-grounds/inside-pool-terrace.jpg",
+        cap: "Haven villa with private pool terrace",
+      },
+      {
+        src: "/images/the-grounds/home-independent-villa.jpg",
+        cap: "Double-height living & garden facade",
+      },
+      {
+        src: "/images/the-grounds/inside-thumb-3.jpg",
+        cap: "Masterplan cluster aerial",
+      },
+    ],
   },
   Athlon: {
     title: "4 BR villa",
@@ -294,6 +361,22 @@ export const INSIDE_HOME_TABS: Record<
     down: "5%",
     plan: "60/40",
     note: "Athlon launched in May 2024 with 1,000+ homes sold in 48 hours around central cycling and running loops.",
+    floorplanImage: "/images/the-grounds/fp-4br-villa.jpg",
+    floorplanBadge: "ATHLON · 4 BR VILLA LAYOUT",
+    thumbs: [
+      {
+        src: "/images/the-grounds/gallery-athlon-jog.jpg",
+        cap: "Athlon by Aldar — Active Living tracks",
+      },
+      {
+        src: "/images/the-grounds/gallery-athlon-bike.jpg",
+        cap: "Athlon by Aldar — Cycling loops",
+      },
+      {
+        src: "/images/the-grounds/gallery-athlon-nature.jpg",
+        cap: "Athlon by Aldar — Nature trails",
+      },
+    ],
   },
   "The Wilds": {
     title: "4 BR nature villa",
@@ -304,6 +387,22 @@ export const INSIDE_HOME_TABS: Record<
     down: "10%",
     plan: "65/35",
     note: "The Wilds launched in 2025 with 734 villas sold out in Phase 1 along shaded nature trails.",
+    floorplanImage: "/images/the-grounds/fp-3br-villa.jpg",
+    floorplanBadge: "THE WILDS · 4 BR NATURE VILLA",
+    thumbs: [
+      {
+        src: "/images/the-grounds/gallery-wilds-lagoon.jpg",
+        cap: "The Wilds by Aldar — Resort lagoon",
+      },
+      {
+        src: "/images/the-grounds/gallery-wilds-park.jpg",
+        cap: "The Wilds by Aldar — Green spine & pavilions",
+      },
+      {
+        src: "/images/the-grounds/home-independent-villa.jpg",
+        cap: "The Wilds by Aldar — Woodland villa",
+      },
+    ],
   },
 };
 
